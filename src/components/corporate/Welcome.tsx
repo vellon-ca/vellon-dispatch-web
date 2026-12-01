@@ -61,7 +61,7 @@ export default function Welcome({
               <button type="button" className="cp-link cp-link-muted" onClick={onCancel}>Cancel</button>
             </div>
           ) : (
-            <p style={{ marginTop: 18, marginBottom: 0, fontSize: 12 }}>Asked once. You can change it later by clicking your email at the top.</p>
+            <p style={{ marginTop: 18, marginBottom: 0, fontSize: 12 }}>Asked once. You can change it later in Your profile.</p>
           )}
         </form>
       </div>

@@ -6,12 +6,10 @@ import {
   corporateClient,
   type Application,
   type Business,
-  type CardView,
   type CompanyPage,
   type ManagedAccount,
-  cardExpiresThisMonth,
-  monthlyCardBlock,
 } from "@/lib/corporate";
+import { useSummaries, accountHealth, billingLabel, moneyWhole, type Summary } from "@/lib/portalSummary";
 import SignIn from "./SignIn";
 import People from "./People";
 import JoinLink from "./JoinLink";
@@ -26,8 +24,21 @@ import PlaceAccount from "./PlaceAccount";
 import Waiting from "./Waiting";
 import Managers from "./Managers";
 import Card from "./Card";
+import Sidebar from "./Sidebar";
+import Home from "./Home";
+import Profile from "./Profile";
 
-type Tab = "people" | "join" | "rides" | "statements" | "managers" | "card";
+export type AccountTab = "rides" | "people" | "statements" | "invite" | "billing";
+
+/* What the main area shows (portal redesign, approved 2026-12-01): Home first,
+   then one taxi company's account with its tabs, the business's settings, the
+   manager's own profile, or the applications still waiting. */
+export type View =
+  | { kind: "home" }
+  | { kind: "account"; id: string; tab: AccountTab }
+  | { kind: "settings" }
+  | { kind: "profile" }
+  | { kind: "apps" };
 
 type Unplaced = { account_id: string; account_name: string; company_name: string };
 
@@ -61,17 +72,20 @@ export default function Portal({
   const [loadError, setLoadError] = useState<string | null>(null);
   // The decline email's link, /?account=<id>&tab=card (read once).
   const [cardLink] = useState(readCardLink);
-  const [selected, setSelected] = useState<string | null>(cardLink?.account ? `acct:${cardLink.account}` : null); // "acct:<id>" | "apps"
-  const [tab, setTab] = useState<Tab>(initialStatement ? "statements" : cardLink?.card ? "card" : "people");
+  // An entry link's account id may be "" (statement link: the account is
+  // learnt from the statement) or one this person does not manage; both fall
+  // back to the business's first account below.
+  const [view, setView] = useState<View>(
+    initialStatement ? { kind: "account", id: "", tab: "statements" }
+    : cardLink ? { kind: "account", id: cardLink.account ?? "", tab: cardLink.card ? "billing" : "rides" }
+    : { kind: "home" },
+  );
+  const [businessId, setBusinessId] = useState<string | null>(null);
   const [statementId, setStatementId] = useState<string | null>(initialStatement);
-  const [editingName, setEditingName] = useState(false);
   const [showSignIn, setShowSignIn] = useState(!!initialStatement || !!cardLink);
   // undefined: still reading; null: no such company (a plain "not found").
   const [company, setCompany] = useState<CompanyPage | null | undefined>(applySlug ? undefined : null);
   const [applying, setApplying] = useState(!!applySlug);
-  // The selected account's card (2b), tagged with the account it was read for.
-  const [card, setCard] = useState<{ accountId: string; view: CardView } | null>(null);
-  const [cardVersion, setCardVersion] = useState(0);
 
   // Once read, the link's query string goes; the path stays (on a Preview the
   // portal is /corporate).
@@ -129,22 +143,21 @@ export default function Portal({
   const data = loaded && loaded.userId === userId ? loaded : null;
   const reload = () => setVersion((v) => v + 1);
 
-  // Which account is shown (an account this person does not manage falls back
-  // to the first), and its card.
-  const shownAccountId = data && selected !== "apps"
-    ? (data.accounts.find((a) => `acct:${a.account_id}` === selected) ?? data.accounts[0])?.account_id ?? null
-    : null;
-  useEffect(() => {
-    if (!supabase || !shownAccountId) return;
-    let alive = true;
-    supabase.rpc("ba_card_view", { p_account: shownAccountId }).then(({ data: v, error }) => {
-      if (!alive || error || !v?.ok) return;
-      setCard({ accountId: shownAccountId, view: v as CardView });
-    });
-    return () => {
-      alive = false;
-    };
-  }, [supabase, shownAccountId, cardVersion]);
+  // The business shown: the one picked, else the one an entry link's account
+  // sits under, else the first with an account, else the first.
+  const businesses = data ? orderedBusinesses(data) : [];
+  const linkedAccount = data && view.kind === "account" ? data.accounts.find((a) => a.account_id === view.id) : undefined;
+  const business =
+    businesses.find((b) => b.id === businessId)
+    ?? businesses.find((b) => b.id === linkedAccount?.business_id)
+    ?? businesses.find((b) => data?.accounts.some((a) => a.business_id === b.id))
+    ?? businesses[0]
+    ?? null;
+  const accounts = data && business ? data.accounts.filter((a) => a.business_id === business.id) : [];
+  const applications = data && business
+    ? data.applications.filter((a) => a.business_id === business.id && (a.status === "pending" || a.status === "declined"))
+    : [];
+  const { summaries, refresh: refreshSummaries } = useSummaries(supabase, accounts.map((a) => a.account_id), version);
 
   // Leave the company link for the portal itself once applying is over: drop
   // the slug from the path rather than going to "/", which on a Preview (where
@@ -155,7 +168,7 @@ export default function Portal({
       const path = window.location.pathname.replace(/\/[^/]+\/?$/, "");
       window.history.replaceState(null, "", path || "/");
     }
-    setSelected(null);
+    setView({ kind: "home" });
     reload();
   }
 
@@ -163,7 +176,7 @@ export default function Portal({
     return (
       <div className="cp-auth">
         <div className="cp-auth-card">
-          <div className="cp-auth-brand">Business accounts</div>
+          <div className="cp-auth-brand">Vellon Corporate</div>
           <h1>Not available yet</h1>
           <p>The business account portal isn&apos;t open yet.</p>
         </div>
@@ -190,7 +203,7 @@ export default function Portal({
     return (
       <div className="cp-auth">
         <div className="cp-auth-card">
-          <div className="cp-auth-brand">Business accounts</div>
+          <div className="cp-auth-brand">Vellon Corporate</div>
           <p>{loadError ?? "Loading…"}</p>
           <button className="cp-btn" onClick={signOut}>Sign out</button>
         </div>
@@ -198,15 +211,8 @@ export default function Portal({
     );
   }
 
-  if (data.name === null || editingName) {
-    return (
-      <Welcome
-        supabase={supabase}
-        current={data.name}
-        onSaved={(name) => { setLoaded({ ...data, name }); setEditingName(false); }}
-        onCancel={data.name ? () => setEditingName(false) : undefined}
-      />
-    );
+  if (data.name === null) {
+    return <Welcome supabase={supabase} current={null} onSaved={(name) => setLoaded({ ...data, name })} />;
   }
 
   if (applySlug && applying && company) {
@@ -234,24 +240,12 @@ export default function Portal({
     );
   }
 
-  const pending = data.applications.filter((a) => a.status === "pending");
   const waitingShown = data.applications.some((a) => a.status === "pending" || a.status === "declined");
-
-  if (data.accounts.length === 0) {
-    if (waitingShown) {
-      return (
-        <>
-          <TopBar name={data.name} email={email} onName={() => setEditingName(true)} onSignOut={signOut}>
-            <span className="cp-acct-static">{data.businesses[0]?.name ?? "Business accounts"}</span>
-          </TopBar>
-          <Waiting supabase={supabase} applications={data.applications} onChanged={reload} />
-        </>
-      );
-    }
+  if (data.accounts.length === 0 && !waitingShown) {
     return (
       <div className="cp-auth">
         <div className="cp-auth-card">
-          <div className="cp-auth-brand">Business accounts</div>
+          <div className="cp-auth-brand">Vellon Corporate</div>
           <h1>No account to manage</h1>
           <p>{email}{" "}isn&apos;t a manager of any business account right now. If you think it should be, ask the taxi company.</p>
           <button className="cp-btn" onClick={signOut}>Sign out</button>
@@ -260,132 +254,208 @@ export default function Portal({
     );
   }
 
-  const accounts = data.accounts;
-  const account = accounts.find((a) => `acct:${a.account_id}` === selected) ?? accounts[0];
-  const showingApps = selected === "apps";
+  // An account view whose account is not under this business falls back to
+  // the business's first account; with none, Home.
+  const account = view.kind === "account"
+    ? accounts.find((a) => a.account_id === view.id) ?? accounts[0] ?? null
+    : null;
+  // A business with no account yet, only applications, opens on them.
+  const shown: View = view.kind === "account" && !account ? { kind: "home" }
+    : view.kind === "apps" && applications.length === 0 ? { kind: "home" }
+    : view.kind === "home" && accounts.length === 0 && applications.length > 0 ? { kind: "apps" }
+    : view;
 
-  // The menu: accounts grouped by organisation, each with its taxi company;
-  // waiting applications at the end of their organisation's group.
-  const groups = new Map<string, { label: string; items: { value: string; label: string }[] }>();
-  for (const a of accounts) {
-    const key = a.business_id ?? `acct:${a.account_id}`;
-    const g = groups.get(key) ?? { label: a.business_name ?? a.account_name, items: [] };
-    g.items.push({ value: `acct:${a.account_id}`, label: a.business_name && a.account_name === a.business_name
-        ? a.company_name
-        : `${a.account_name} · ${a.company_name}` });
-    groups.set(key, g);
-  }
-  for (const p of pending) {
-    const g = groups.get(p.business_id) ?? { label: p.business_name, items: [] };
-    g.items.push({ value: "apps", label: `${p.company_name} · waiting for approval` });
-    groups.set(p.business_id, g);
-  }
-  const options = [...groups.values()];
-  const single = options.length === 1 && options[0].items.length === 1;
-  const cardView = card && card.accountId === account.account_id ? card.view : null;
-  const cardMode = cardView?.billing_mode === "card" || cardView?.billing_mode === "card_monthly";
-  // Monthly card: a dead or expired card, or a soft decline with a statement waiting.
-  const monthlyBlock = cardView?.billing_mode === "card_monthly" ? monthlyCardBlock(cardView) : null;
-  const cardDeclined = cardView?.billing_mode === "card_monthly"
-    ? !!monthlyBlock && monthlyBlock !== "no_card"
-    : !!cardView?.reason;
-  const cardDot = !cardMode ? null
-    : cardView?.reason === "no_card" ? "var(--amber)"
-    : cardDeclined ? "var(--red)"
-    : cardView?.billing_mode === "card_monthly" && cardExpiresThisMonth(cardView) ? "var(--amber)" : null;
-  const effectiveTab: Tab =
-    tab === "managers" && !account.business_id ? "people"
-    : tab === "card" && !cardMode ? (cardView ? "people" : "card")
-    : tab;
+  const go = (v: View) => {
+    setView(v);
+    setStatementId(null);
+  };
+  // Open an account from anywhere (a statement names its own), switching
+  // business if it sits under another.
+  const openAccount = (id: string, tab: AccountTab) => {
+    const a = data.accounts.find((x) => x.account_id === id);
+    if (!a) return;
+    if (a.business_id) setBusinessId(a.business_id);
+    setView({ kind: "account", id, tab });
+  };
 
   return (
-    <>
-      <TopBar name={data.name} email={email} onName={() => setEditingName(true)} onSignOut={signOut}>
-        {single ? (
-          <span className="cp-acct-static">{account.account_name} · {account.company_name}</span>
-        ) : (
-          <select
-            className="cp-acct"
-            value={showingApps ? "apps" : `acct:${account.account_id}`}
-            onChange={(e) => { setSelected(e.target.value); setStatementId(null); }}
-            aria-label="Account"
+    <div className="cp-shell">
+      <Sidebar
+        businesses={businesses}
+        business={business}
+        onBusiness={(id) => { setBusinessId(id); go({ kind: "home" }); }}
+        accounts={accounts}
+        applications={applications}
+        summaries={summaries}
+        view={shown}
+        onView={go}
+        name={data.name}
+        email={email}
+        onSignOut={signOut}
+      />
+      <div className="cp-content">
+        {shown.kind === "home" ? (
+          <Home
+            business={business}
+            accounts={accounts}
+            applications={applications}
+            summaries={summaries}
+            onView={go}
+            onStatement={(accountId, id) => { openAccount(accountId, "statements"); setStatementId(id); }}
+          />
+        ) : shown.kind === "apps" ? (
+          <Waiting supabase={supabase} applications={applications} onChanged={reload} />
+        ) : shown.kind === "settings" ? (
+          business ? (
+            <>
+              <header className="cp-acct-head cp-acct-head-plain"><h1>Settings</h1></header>
+              <Managers key={business.id} supabase={supabase} businessId={business.id} businessName={business.name} />
+            </>
+          ) : null
+        ) : shown.kind === "profile" ? (
+          <Profile
+            supabase={supabase}
+            name={data.name}
+            email={email}
+            onSaved={(name) => setLoaded({ ...data, name })}
+            onSignOut={signOut}
+          />
+        ) : account && shown.kind === "account" ? (
+          <AccountView
+            key={account.account_id}
+            account={account}
+            summary={summaries[account.account_id]}
+            tab={shown.tab}
+            onTab={(tab) => go({ kind: "account", id: account.account_id, tab })}
           >
-            {options.map((g) => (
-              <optgroup key={g.label} label={g.label}>
-                {g.items.map((i) => <option key={i.value + i.label} value={i.value}>{i.label}</option>)}
-              </optgroup>
-            ))}
-          </select>
-        )}
-        {!showingApps && (
-          <nav className="cp-nav">
-            <button className={effectiveTab === "people" ? "on" : ""} onClick={() => setTab("people")}>People</button>
-            <button className={effectiveTab === "join" ? "on" : ""} onClick={() => setTab("join")}>Join link</button>
-            <button className={effectiveTab === "rides" ? "on" : ""} onClick={() => { setTab("rides"); setStatementId(null); }}>Rides</button>
-            <button className={effectiveTab === "statements" ? "on" : ""} onClick={() => { setTab("statements"); setStatementId(null); }}>Statements</button>
-            {account.business_id && (
-              <button className={effectiveTab === "managers" ? "on" : ""} onClick={() => setTab("managers")}>Managers</button>
-            )}
-            {cardMode && (
-              <button className={effectiveTab === "card" ? "on" : ""} onClick={() => setTab("card")}>
-                {cardDot && <span className="cp-nav-dot" style={{ background: cardDot }} aria-hidden="true" />}
-                Card
-                {cardDot && <span className="cp-sr">{cardView?.reason === "no_card" ? " (no card yet)" : " (declined)"}</span>}
-              </button>
-            )}
-          </nav>
-        )}
-      </TopBar>
-      {!showingApps && cardMode && cardView?.reason === "no_card" && effectiveTab !== "card" && (
+            {(tab) => {
+              const card = summaries[account.account_id]?.card;
+              return tab === "people" ? (
+                <People supabase={supabase} account={account} />
+              ) : tab === "invite" ? (
+                <JoinLink supabase={supabase} account={account} />
+              ) : tab === "billing" ? (
+                card ? (
+                  <Card
+                    supabase={supabase}
+                    account={account}
+                    view={card}
+                    onChanged={() => refreshSummaries(account.account_id)}
+                  />
+                ) : (
+                  <main className="cp-main cp-narrow"><div className="cp-empty">Loading…</div></main>
+                )
+              ) : tab === "rides" ? (
+                <Rides supabase={supabase} account={account} />
+              ) : statementId ? (
+                <Statement
+                  key={statementId}
+                  supabase={supabase}
+                  id={statementId}
+                  onBack={() => setStatementId(null)}
+                  onAccount={(id) => openAccount(id, "statements")}
+                />
+              ) : (
+                <Statements supabase={supabase} account={account} onOpen={setStatementId} />
+              );
+            }}
+          </AccountView>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+/* One taxi company's account: its name, how it bills and its limit, then the
+   tabs. Billing is the card page, so it only shows on an account billed to a
+   card. */
+function AccountView({
+  account,
+  summary,
+  tab,
+  onTab,
+  children,
+}: {
+  account: ManagedAccount;
+  summary: Summary | undefined;
+  tab: AccountTab;
+  onTab: (t: AccountTab) => void;
+  children: (tab: AccountTab) => React.ReactNode;
+}) {
+  const mode = summary?.card?.billing_mode ?? summary?.usage?.billing_mode ?? null;
+  const cardMode = mode === "card" || mode === "card_monthly";
+  // Billing waits for the card view before it falls back; until then it shows Loading.
+  const shownTab: AccountTab = tab === "billing" && summary?.card && !cardMode ? "rides" : tab;
+  const health = summary ? accountHealth(account, summary) : null;
+  const limit = summary?.usage?.monthly_limit_cents;
+  const tabs: { id: AccountTab; label: string }[] = [
+    { id: "rides", label: "Rides" },
+    { id: "people", label: "People" },
+    { id: "statements", label: "Statements" },
+    { id: "invite", label: "Invite links" },
+    ...(cardMode || shownTab === "billing" ? [{ id: "billing" as const, label: "Billing" }] : []),
+  ];
+  const requested = summary?.requested ?? 0;
+  return (
+    <>
+      <header className="cp-acct-head">
+        <h1>{account.company_name}</h1>
+        <div className="cp-acct-sub">
+          {[
+            billingLabel(mode),
+            limit != null ? `${moneyWhole(limit)} a month limit` : summary?.usage ? "No monthly limit" : null,
+            account.account_status === "suspended" ? "Suspended by the taxi company" : null,
+          ].filter(Boolean).join(" · ")}
+        </div>
+        <nav className="cp-tabs" aria-label={account.company_name}>
+          {tabs.map((t) => (
+            <button
+              key={t.id}
+              className={shownTab === t.id ? "on" : ""}
+              aria-current={shownTab === t.id ? "page" : undefined}
+              onClick={() => onTab(t.id)}
+            >
+              {t.id === "billing" && health?.cardIssue && (
+                <span className="cp-nav-dot" style={{ background: health.dot }} aria-hidden="true" />
+              )}
+              {t.label}
+              {t.id === "people" && requested > 0 && <span className="cp-count" aria-hidden="true">{requested}</span>}
+              {t.id === "people" && requested > 0 && <span className="cp-sr"> ({requested} asking to join)</span>}
+              {t.id === "billing" && health?.cardIssue && <span className="cp-sr"> ({health.note})</span>}
+            </button>
+          ))}
+        </nav>
+      </header>
+      {cardMode && health?.cardIssue === "no_card" && shownTab !== "billing" && (
         <div className="cp-card-missing-wrap">
           <div className="cp-banner cp-card-missing" style={{ marginBottom: 0 }}>
             <span className="cp-dot" style={{ background: "var(--amber)" }} />
             <span className="cp-card-missing-text">
               <b>Add a card so your people can book</b>
               <span className="cp-hint">
-                {account.company_name}{" "}bills this account to a card, {cardView?.billing_mode === "card_monthly" ? "one charge per monthly statement" : "one charge per ride"}. Until a manager adds one, rides
+                {account.company_name}{" "}bills this account to a card, {mode === "card_monthly" ? "one charge per monthly statement" : "one charge per ride"}. Until a manager adds one, rides
                 can&apos;t be booked on the account.
               </span>
             </span>
-            <button className="cp-btn cp-btn-primary" onClick={() => setTab("card")}>Add a card</button>
+            <button className="cp-btn cp-btn-primary" onClick={() => onTab("billing")}>Add a card</button>
           </div>
         </div>
       )}
-      {showingApps ? (
-        <Waiting supabase={supabase} applications={data.applications} onChanged={reload} />
-      ) : effectiveTab === "people" ? (
-        <People key={account.account_id} supabase={supabase} account={account} />
-      ) : effectiveTab === "join" ? (
-        <JoinLink key={account.account_id} supabase={supabase} account={account} />
-      ) : effectiveTab === "card" ? (
-        cardView ? (
-          <Card
-            key={account.account_id}
-            supabase={supabase}
-            account={account}
-            view={cardView}
-            onChanged={() => setCardVersion((v) => v + 1)}
-          />
-        ) : (
-          <main className="cp-main cp-narrow"><div className="cp-empty">Loading…</div></main>
-        )
-      ) : effectiveTab === "managers" && account.business_id ? (
-        <Managers key={account.business_id} supabase={supabase} businessId={account.business_id} businessName={account.business_name ?? ""} />
-      ) : effectiveTab === "rides" ? (
-        <Rides key={account.account_id} supabase={supabase} account={account} />
-      ) : statementId ? (
-        <Statement
-          key={statementId}
-          supabase={supabase}
-          id={statementId}
-          onBack={() => setStatementId(null)}
-          onAccount={(id) => { if (accounts.some((a) => a.account_id === id)) setSelected(`acct:${id}`); }}
-        />
-      ) : (
-        <Statements key={account.account_id} supabase={supabase} account={account} onOpen={setStatementId} />
-      )}
+      {children(shownTab)}
     </>
   );
+}
+
+// Businesses this person manages, plus any they only have an application
+// under; by name.
+function orderedBusinesses(d: Loaded): Business[] {
+  const list = [...d.businesses];
+  for (const a of d.applications) {
+    if (!list.some((b) => b.id === a.business_id)) {
+      list.push({ id: a.business_id, name: a.business_name, billing_address: null, contact_phone: null, account_count: 0 });
+    }
+  }
+  return list.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 // /?account=<id>&tab=card, from the decline email. An account this person
@@ -400,37 +470,11 @@ function readCardLink(): { account: string | null; card: boolean } | null {
   return { account: account && /^[0-9a-f-]{36}$/i.test(account) ? account : null, card };
 }
 
-function TopBar({
-  name,
-  email,
-  onName,
-  onSignOut,
-  children,
-}: {
-  name: string;
-  email: string;
-  onName: () => void;
-  onSignOut: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <header className="cp-top">
-      {children}
-      <div className="cp-me">
-        <button className="cp-link cp-link-muted" onClick={onName} title="Change your name">
-          {name ? `${name} · ${email}` : email}
-        </button>
-        <button className="cp-link cp-link-muted" onClick={onSignOut}>Sign out</button>
-      </div>
-    </header>
-  );
-}
-
 function NotFound() {
   return (
     <div className="cp-auth">
       <div className="cp-auth-card">
-        <div className="cp-auth-brand">Business accounts</div>
+        <div className="cp-auth-brand">Vellon Corporate</div>
         <h1>Page not found</h1>
         <p>Check the link the taxi company gave you.</p>
       </div>
