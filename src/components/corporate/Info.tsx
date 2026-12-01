@@ -24,7 +24,7 @@ export default function Info({ onSignIn }: { onSignIn: () => void }) {
           <section className="cp-pub-card">
             <div className="cp-pub-kicker">Your limits</div>
             <h2>Spend stays in check</h2>
-            <p>Set a limit per ride and per month, within what the taxi company allows.</p>
+            <p>Choose the most one ride can cost, and a monthly limit within what the taxi company allows.</p>
           </section>
           <section className="cp-pub-card">
             <div className="cp-pub-kicker">Your statements</div>

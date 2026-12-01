@@ -22,7 +22,7 @@ import CompanyLanding from "./CompanyLanding";
 import ApplyFlow from "./ApplyFlow";
 import PlaceAccount from "./PlaceAccount";
 import Waiting from "./Waiting";
-import Managers from "./Managers";
+import Settings from "./Settings";
 import Card from "./Card";
 import Sidebar from "./Sidebar";
 import Home from "./Home";
@@ -307,10 +307,7 @@ export default function Portal({
           <Waiting supabase={supabase} applications={applications} onChanged={reload} />
         ) : shown.kind === "settings" ? (
           business ? (
-            <>
-              <header className="cp-acct-head cp-acct-head-plain"><h1>Settings</h1></header>
-              <Managers key={business.id} supabase={supabase} businessId={business.id} businessName={business.name} />
-            </>
+            <Settings key={business.id} supabase={supabase} business={business} onBusinessSaved={reload} />
           ) : null
         ) : shown.kind === "profile" ? (
           <Profile

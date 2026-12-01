@@ -363,6 +363,20 @@
 .cp-panel h2 { margin: 0; font-size: 17px; font-weight: 700; }
 .cp-row-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .cp-error-inline { color: var(--red); font-size: 13px; }
+.cp-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.cp-panel-head > div { flex: 1 1 320px; min-width: 0; }
+.cp-panel-sub { margin: 4px 0 0; color: var(--text-2); line-height: 1.5; font-size: 14px; }
+.cp-table.cp-limits { min-width: 560px; }
+.cp-table.cp-limits th, .cp-table.cp-limits td { padding-left: 10px; padding-right: 10px; }
+.cp-table.cp-limits .cp-error-inline { margin-top: 4px; font-size: 12px; max-width: 220px; }
+.cp-limit-input { width: 140px; padding: 7px 9px; }
+.cp-limit-input.cp-limit-ride { width: 100px; }
+.cp-limit-input[aria-invalid="true"] { border-color: var(--red); }
+.cp-mgr-list { list-style: none; margin: 0; padding: 0; }
+.cp-mgr-row { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--border-subtle); }
+.cp-mgr-row:last-child { border-bottom: none; }
+.cp-mgr-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cp-mgr-text b { font-weight: 600; }
 
 /* ── the shell at phone width: the sidebar folds into a top bar */
 @media (max-width: 860px) {

@@ -32,6 +32,16 @@ export default function PlaceAccount({
     });
     setBusy(false);
     // bad_state: already placed (another tab, a co-manager); nothing to do.
+    // name_taken: the account takes its business's name (one name, migration
+    // 20261201020000), and the business already has an account by that name at
+    // this taxi company: one account per taxi company.
+    if (data?.reason === "name_taken") {
+      const b = businesses.find((x) => x.id === businessId);
+      setError(b
+        ? `${b.name} already has an account with ${account.company_name}. A business has one account per taxi company: ask ${account.company_name} to combine them.`
+        : `${account.company_name} already has another account by that name. Try a different name.`);
+      return;
+    }
     if (e2 || (!data?.ok && data?.reason !== "bad_state")) {
       setError("We couldn't save that. Try again.");
       return;
