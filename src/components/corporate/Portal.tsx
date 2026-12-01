@@ -35,7 +35,7 @@ export type AccountTab = "rides" | "people" | "statements" | "invite" | "billing
    manager's own profile, or the applications still waiting. */
 export type View =
   | { kind: "home" }
-  | { kind: "account"; id: string; tab: AccountTab }
+  | { kind: "account"; id: string; tab: AccountTab; rider?: string }
   | { kind: "settings" }
   | { kind: "profile" }
   | { kind: "apps" };
@@ -331,7 +331,11 @@ export default function Portal({
             {(tab) => {
               const card = summaries[account.account_id]?.card;
               return tab === "people" ? (
-                <People supabase={supabase} account={account} />
+                <People
+                  supabase={supabase}
+                  account={account}
+                  onViewRides={(rider) => go({ kind: "account", id: account.account_id, tab: "rides", rider })}
+                />
               ) : tab === "invite" ? (
                 <JoinLink supabase={supabase} account={account} />
               ) : tab === "billing" ? (
@@ -346,7 +350,7 @@ export default function Portal({
                   <main className="cp-main cp-narrow"><div className="cp-empty">Loading…</div></main>
                 )
               ) : tab === "rides" ? (
-                <Rides supabase={supabase} account={account} />
+                <Rides key={shown.rider ?? ""} supabase={supabase} account={account} initialRider={shown.rider} />
               ) : statementId ? (
                 <Statement
                   key={statementId}

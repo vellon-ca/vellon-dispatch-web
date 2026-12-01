@@ -8,13 +8,22 @@ import { money, monthName, RIDE_STATE, ridesCsv, zonedDate, type AccountRide, ty
    then one month's past ones. No driver or car; the ride reference is what a
    manager quotes to the taxi company. Cancelling stays with the rider or
    dispatch. */
-export default function Rides({ supabase, account }: { supabase: SupabaseClient; account: ManagedAccount }) {
+export default function Rides({
+  supabase,
+  account,
+  initialRider,
+}: {
+  supabase: SupabaseClient;
+  account: ManagedAccount;
+  // From People's "View their rides": the rider's name, as rides carry it.
+  initialRider?: string;
+}) {
   const [month, setMonth] = useState<string | null>(null);
   const [data, setData] = useState<{ time_zone: string; month: string; rides: AccountRide[] } | null>(null);
   const [thisMonth, setThisMonth] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [team, setTeam] = useState("");
-  const [rider, setRider] = useState("");
+  const [rider, setRider] = useState(initialRider ?? "");
 
   useEffect(() => {
     let alive = true;
@@ -45,7 +54,11 @@ export default function Rides({ supabase, account }: { supabase: SupabaseClient;
 
   const all = useMemo(() => data?.rides ?? [], [data]);
   const teams = useMemo(() => [...new Set(all.map((r) => r.team).filter((t): t is string => !!t))].sort(), [all]);
-  const riders = useMemo(() => [...new Set(all.map((r) => r.rider ?? "Former member"))].sort(), [all]);
+  // A person picked from People stays listed even with no rides this month.
+  const riders = useMemo(
+    () => [...new Set([...all.map((r) => r.rider ?? "Former member"), ...(initialRider ? [initialRider] : [])])].sort(),
+    [all, initialRider],
+  );
   const shown = all.filter((r) => (!team || r.team === team) && (!rider || (r.rider ?? "Former member") === rider));
   // Upcoming soonest first; past newest first.
   const upcoming = shown.filter((r) => r.state === "booked" || r.state === "in_progress").reverse();
