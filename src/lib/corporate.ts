@@ -364,11 +364,16 @@ export function statementCsv(d: StatementDetail): string {
   return "\uFEFF" + [head, ...rows].join("\r\n");
 }
 
-/** ba_account_rides: every upcoming ride plus one month's past ones. No driver, by design. */
+/** ba_account_rides: every upcoming ride plus the past ones in a date range. No driver, by design. */
 export type AccountRide = {
   id: string; ride_ref: string | null; pickup_at: string; rider: string | null; team: string | null;
   from: string | null; to: string | null; state: "booked" | "in_progress" | "done" | "cancelled";
   total_cents: number | null;
+};
+
+export type AccountRides = {
+  ok: true; time_zone: string; today: string; from: string; to: string; first_date: string | null;
+  truncated: boolean; upcoming: AccountRide[]; past: AccountRide[];
 };
 
 export const RIDE_STATE: Record<AccountRide["state"], { label: string; color: string }> = {

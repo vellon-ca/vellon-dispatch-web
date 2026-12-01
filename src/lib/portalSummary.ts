@@ -33,7 +33,7 @@ export type Summary = {
   requestedNames: string[];
   /** People on the account (joined). */
   people: number;
-  /** ba_account_rides with no month: every upcoming ride and this month's past ones. */
+  /** ba_account_rides with no range: every upcoming ride and this month's past ones. */
   rides: AccountRide[] | null;
   timeZone: string | null;
   statements: StatementRow[];
@@ -44,7 +44,7 @@ async function load(supabase: SupabaseClient, id: string): Promise<Summary> {
     supabase.rpc("ba_card_view", { p_account: id }),
     supabase.rpc("ba_account_usage", { p_account: id }),
     supabase.rpc("ba_list_members", { p_account: id }),
-    supabase.rpc("ba_account_rides", { p_account: id, p_month: null }),
+    supabase.rpc("ba_account_rides", { p_account: id }),
     supabase.rpc("ba_list_statements", { p_account: id }),
   ]);
   const list = (members.error ? [] : (members.data ?? [])) as Member[];
@@ -55,7 +55,7 @@ async function load(supabase: SupabaseClient, id: string): Promise<Summary> {
     requested: asking.length,
     requestedNames: asking.map((m) => m.name ?? m.phone ?? m.email ?? "Someone"),
     people: list.filter((m) => m.status === "active").length,
-    rides: !rides.error && rides.data?.ok ? (rides.data.rides as AccountRide[]) : null,
+    rides: !rides.error && rides.data?.ok ? ([...rides.data.upcoming, ...rides.data.past] as AccountRide[]) : null,
     timeZone: !rides.error && rides.data?.ok ? (rides.data.time_zone as string) : (card.data?.time_zone ?? null),
     statements: !statements.error && statements.data?.ok ? (statements.data.statements as StatementRow[]) : [],
   };

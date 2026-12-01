@@ -357,7 +357,14 @@ export default function Portal({
                   <main className="cp-main cp-narrow"><div className="cp-empty">Loading…</div></main>
                 )
               ) : tab === "rides" ? (
-                <Rides key={shown.rider ?? ""} supabase={supabase} account={account} initialRider={shown.rider} />
+                <Rides
+                  key={shown.rider ?? ""}
+                  supabase={supabase}
+                  account={account}
+                  statements={summaries[account.account_id]?.statements ?? []}
+                  onStatement={(id) => { go({ kind: "account", id: account.account_id, tab: "statements" }); setStatementId(id); }}
+                  initialRider={shown.rider}
+                />
               ) : statementId ? (
                 <Statement
                   key={statementId}
