@@ -29,12 +29,19 @@ function ago(iso: string): string {
   return days === 1 ? "yesterday" : `${days} days ago`;
 }
 
+// A domain invite is someone already signed up whose name stays hidden until
+// they accept; a pending invite is someone not signed up yet.
+const byDomain = (m: Member) => m.status === "invited" && m.source === "domain";
+
 const contact = (m: Member) =>
-  m.status === "invited"
+  byDomain(m)
+    ? "Invited by work email"
+    : m.status === "invited"
     ? formatPhone(m.pending_phone) || m.pending_email || ""
     : [formatPhone(m.phone), m.email].filter(Boolean).join(" · ");
 
-const label = (m: Member) => m.name || formatPhone(m.pending_phone) || m.pending_email || formatPhone(m.phone) || m.email || "this person";
+const label = (m: Member) =>
+  m.name || formatPhone(m.pending_phone) || m.pending_email || formatPhone(m.phone) || m.email || (byDomain(m) ? "a work email invite" : "this person");
 
 export default function People({
   supabase,
@@ -245,7 +252,7 @@ export default function People({
                 {listed.map((m) => (
                   <tr key={m.id}>
                     <td className={m.status === "invited" ? "cp-muted" : "cp-who"}>
-                      {m.status === "invited" ? "Not signed up yet" : m.name ?? "Unnamed"}
+                      {byDomain(m) ? "Hasn't accepted yet" : m.status === "invited" ? "Not signed up yet" : m.name ?? "Unnamed"}
                     </td>
                     <td className="cp-contact">{contact(m) || "—"}</td>
                     <td>{teamName(m.team_id)}</td>

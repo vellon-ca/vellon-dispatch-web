@@ -75,7 +75,7 @@
 .cp .cp-btn-primary { background: var(--brand-fill); border-color: var(--brand-fill); color: var(--on-brand); }
 .cp-btn-primary:hover:not(:disabled) { background: var(--brand-fill); filter: brightness(0.94); }
 .cp-btn-sm { padding: 5px 12px; font-size: 12px; border-radius: 7px; }
-.cp .cp-btn-danger { color: var(--red); }
+.cp .cp-btn-danger, .cp .cp-link.cp-btn-danger { color: var(--red); }
 /* .cp-prefixed: `.cp button { color: inherit }` would otherwise win. */
 .cp .cp-link { background: none; border: none; padding: 0; color: var(--brand); font-weight: 600; font-size: 13px; cursor: pointer; }
 .cp .cp-link-muted { color: var(--text-2); font-weight: 500; }
@@ -415,3 +415,40 @@
 @media (max-width: 760px) {
   .cp-people-bar .cp-filters { flex-basis: 100%; }
 }
+
+/* ── Invite links (portal redesign step 3) */
+@page poster { size: letter portrait; margin: 16mm; }
+.cp-invite { display: flex; flex-direction: column; gap: 28px; max-width: 1000px; }
+.cp-invite-sec { display: flex; flex-direction: column; gap: 12px; }
+.cp-invite-sec h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.cp-invite-sec p { margin: 4px 0 0; color: var(--text-2); max-width: 640px; line-height: 1.5; font-size: 14px; }
+.cp-invite-sec .cp-card { margin-bottom: 0; }
+.cp-invite-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.cp-invite-card { display: flex; flex-wrap: wrap; gap: 24px; padding: 20px; }
+.cp-qr { flex: none; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.cp-invite-body { flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cp-invite-linkrow, .cp-invite-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cp-invite-link { font-family: ui-monospace, Menlo, monospace; font-size: 14px; padding: 9px 12px; background: var(--surface-alt); border-radius: 8px; overflow-wrap: anywhere; }
+.cp-invite-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; color: var(--text-2); font-size: 13px; }
+.cp-invite-meta b { color: var(--text); font-weight: 600; }
+.cp-domain-card { padding: 20px; }
+.cp-domain-on { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.cp-domain-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
+.cp-domain-input { display: flex; align-items: center; flex: 0 1 320px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--input); overflow: hidden; }
+.cp-domain-input span { padding: 0 2px 0 12px; color: var(--text-3); }
+.cp-domain-input input { flex: 1; min-width: 0; border: none; background: none; padding: 9px 12px 9px 2px; font: inherit; color: var(--text); outline: none; }
+.cp-domain-input:focus-within { border-color: var(--brand); }
+.cp-domain-rules { margin: 14px 0 0; padding-left: 18px; color: var(--text-2); font-size: 13px; line-height: 1.7; }
+.cp-domain-rules b { color: var(--text); }
+.cp-poster { display: none; }
+@media print {
+  body.cp-poster-print > *:not(.cp-poster) { display: none !important; }
+  body.cp-poster-print .cp-poster { page: poster; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; padding: 40px 24px; color: #000; background: #fff; font-family: Inter, system-ui, sans-serif; }
+  body.cp-poster-print { background: #fff; }
+  .cp-poster-title { font-size: 34px; font-weight: 700; line-height: 1.2; max-width: 600px; }
+  .cp-poster-sub { font-size: 20px; }
+  .cp-poster .cp-qr { border: none; }
+  .cp-poster-link { font-family: ui-monospace, Menlo, monospace; font-size: 18px; }
+  .cp-poster-foot { font-size: 14px; color: #333; max-width: 520px; }
+}
+

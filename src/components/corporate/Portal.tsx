@@ -337,7 +337,14 @@ export default function Portal({
                   onViewRides={(rider) => go({ kind: "account", id: account.account_id, tab: "rides", rider })}
                 />
               ) : tab === "invite" ? (
-                <JoinLink supabase={supabase} account={account} />
+                <JoinLink
+                  supabase={supabase}
+                  account={account}
+                  email={email}
+                  onDomain={(d) =>
+                    setLoaded({ ...data, accounts: data.accounts.map((x) => (x.account_id === account.account_id ? { ...x, join_domain: d } : x)) })
+                  }
+                />
               ) : tab === "billing" ? (
                 card ? (
                   <Card
