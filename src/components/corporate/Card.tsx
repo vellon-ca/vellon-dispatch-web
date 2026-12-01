@@ -153,7 +153,7 @@ export default function Card({
           <h1>Card</h1>
           <p>
             {monthly ? (
-              <>{company}{" "}charges each month&apos;s statement to this card, 5 days after it&apos;s issued.</>
+              <>{company}{" "}charges each month&apos;s statement to this card the day after it&apos;s issued.</>
             ) : (
               <>
                 {company}{" "}charges each ride to this card when it&apos;s done. A ride booked for later is held on the card
@@ -282,7 +282,7 @@ export default function Card({
           <section className="cp-card">
             <div className="cp-card-head">
               <span className="cp-card-title">Statements waiting on the card</span>
-              <span className="cp-hint">Charged 5 days after each statement is issued.</span>
+              <span className="cp-hint">Charged the day after each statement is issued.</span>
             </div>
             {charges.length === 0 ? (
               <div className="cp-empty">Nothing waiting on the card right now.</div>
