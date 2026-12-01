@@ -26,7 +26,7 @@ import Settings from "./Settings";
 import Card from "./Card";
 import Sidebar from "./Sidebar";
 import Home from "./Home";
-import Profile from "./Profile";
+import Profile, { type EmailChanged } from "./Profile";
 
 export type AccountTab = "rides" | "people" | "statements" | "invite" | "billing";
 
@@ -86,6 +86,9 @@ export default function Portal({
   // undefined: still reading; null: no such company (a plain "not found").
   const [company, setCompany] = useState<CompanyPage | null | undefined>(applySlug ? undefined : null);
   const [applying, setApplying] = useState(!!applySlug);
+  // A sign-in email change that just went through: Profile shows it after the
+  // session switch reloads everything.
+  const [emailChanged, setEmailChanged] = useState<EmailChanged | null>(null);
 
   // Once read, the link's query string goes; the path stays (on a Preview the
   // portal is /corporate).
@@ -314,7 +317,9 @@ export default function Portal({
             supabase={supabase}
             name={data.name}
             email={email}
+            changed={emailChanged}
             onSaved={(name) => setLoaded({ ...data, name })}
+            onEmailChanged={setEmailChanged}
             onSignOut={signOut}
           />
         ) : account && shown.kind === "account" ? (
