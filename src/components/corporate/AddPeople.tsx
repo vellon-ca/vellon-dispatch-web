@@ -32,7 +32,6 @@ export default function AddPeople({
 }) {
   const [text, setText] = useState("");
   const [team, setTeam] = useState(defaultTeam);
-  const [booker, setBooker] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [rows, setRows] = useState<Row[] | null>(null);
@@ -49,7 +48,7 @@ export default function AddPeople({
     setError(null);
     const entries = pieces.map((p) => ({
       ...parseEntry(p),
-      role: booker ? "booker" : "rider",
+      role: "rider",
       ...(team ? { team_id: team } : {}),
     }));
     const { data, error: e } = await supabase.rpc("ba_add_members", {
@@ -98,15 +97,6 @@ export default function AddPeople({
                 {teams.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
               </select>
             </div>
-            <label className="cp-check">
-              <input type="checkbox" checked={booker} onChange={(e) => setBooker(e.target.checked)} />
-              <span>
-                Can book rides for others
-                <span className="cp-hint" style={{ display: "block" }}>
-                  For front desks and coordinators. They can book a ride on the account for anyone.
-                </span>
-              </span>
-            </label>
             {error && <div className="cp-error">{error}</div>}
             <div className="cp-actions">
               <button className="cp-btn" onClick={onClose}>Cancel</button>

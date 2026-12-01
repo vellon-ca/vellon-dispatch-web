@@ -142,8 +142,6 @@
 .cp-field { margin-bottom: 14px; }
 .cp-two { display: flex; gap: 10px; }
 .cp-two > * { flex: 1; }
-.cp-check { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; cursor: pointer; }
-.cp-check input { margin-top: 3px; }
 .cp-actions { display: flex; gap: 8px; margin-top: 18px; }
 .cp-actions .cp-btn { flex: 1; }
 .cp-results { border: 1px solid var(--border-subtle); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }

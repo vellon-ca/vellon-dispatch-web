@@ -154,8 +154,6 @@ export default function People({
       value ? { p_member: m.id, p_team: value } : { p_member: m.id, p_clear_team: true },
       "We couldn't change the team.",
     );
-  const setRole = (m: Member, booker: boolean) =>
-    act("ba_update_member", { p_member: m.id, p_role: booker ? "booker" : "rider" }, "We couldn't change that.");
 
   const menuMember = menu ? live.find((m) => m.id === menu.id) ?? null : null;
 
@@ -239,7 +237,7 @@ export default function People({
             <table className="cp-table">
               <thead>
                 <tr>
-                  <th>Name</th><th>Phone or email</th><th>Team</th><th>Can</th><th>Status</th>
+                  <th>Name</th><th>Phone or email</th><th>Team</th><th>Status</th>
                   <th className="cp-menu-col"><span className="cp-sr">Actions</span></th>
                 </tr>
               </thead>
@@ -251,7 +249,6 @@ export default function People({
                     </td>
                     <td className="cp-contact">{contact(m) || "—"}</td>
                     <td>{teamName(m.team_id)}</td>
-                    <td>{m.role === "booker" ? "Ride, book for others" : "Ride"}</td>
                     <td>
                       <span className="cp-status cp-nowrap">
                         <span
@@ -296,7 +293,6 @@ export default function People({
           teams={teams}
           onClose={() => setMenu(null)}
           onTeam={(id) => setTeam(menuMember, id)}
-          onRole={(booker) => setRole(menuMember, booker)}
           onRides={() => onViewRides(menuMember.name ?? "")}
           onRemove={() => askRemove(menuMember)}
         />
@@ -347,7 +343,6 @@ function PersonMenu({
   teams,
   onClose,
   onTeam,
-  onRole,
   onRides,
   onRemove,
 }: {
@@ -356,7 +351,6 @@ function PersonMenu({
   teams: Team[];
   onClose: () => void;
   onTeam: (id: string | null) => void;
-  onRole: (booker: boolean) => void;
   onRides: () => void;
   onRemove: () => void;
 }) {
@@ -434,9 +428,6 @@ function PersonMenu({
         <>
           <button role="menuitem" className="cp-menu-next" onClick={() => setPane("team")}>
             Change team <span aria-hidden="true">›</span>
-          </button>
-          <button role="menuitem" onClick={() => pick(() => onRole(member.role !== "booker"))}>
-            {member.role === "booker" ? "Stop them booking for others" : "Let them book for others"}
           </button>
           {!invited && (
             <button role="menuitem" onClick={() => pick(onRides)}>View their rides</button>
