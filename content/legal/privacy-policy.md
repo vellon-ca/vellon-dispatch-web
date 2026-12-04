@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date:** 1 October 2026 · **Last updated:** 16 November 2026
+**Effective date:** 1 October 2026 · **Last updated:** 4 December 2026
 
 Vellon ("Vellon", "we", "us") makes **Vellon Dispatch** — taxi dispatch software
 that we license to taxi companies. We are a software vendor. We do not operate
@@ -33,9 +33,10 @@ decisions, and driver shift and location history, the taxi company is the
 organisation in control, and Vellon holds and processes that information **on its
 behalf and under its instructions**.
 
-**Vellon** is responsible for the account and credential layer — your login, your
-device's notification token, and the security of the platform itself — and for the
-Vellon websites.
+**Vellon** is responsible for the account and credential layer — your Vellon
+account and login, the profile you use with every taxi company, the cards you save,
+your device's notification token, and the security of the platform itself — and for
+the Vellon websites.
 
 In practice: if you want a trip record corrected, the taxi company decides; if
 you want your account closed, that is built into the app and we handle it. Either
@@ -81,15 +82,18 @@ rather than a promise about our intentions.
 | Saved places (home, work, other) | Only what you choose to save, so you can rebook quickly |
 | Card brand, last four digits, expiry, cardholder name | So you can recognise and choose a saved card. **Not the card number** |
 | Star ratings and written reviews you submit | Shown to the taxi company; drivers see their score but **not** your comments |
-| In-ride chat messages between you and your driver | Coordinating pickup |
+| In-ride chat messages between you and your driver | Coordinating pickup. Offensive words are masked automatically before a message is stored, so the original word is not kept |
 | Push notification token and notification preferences | To send ride updates to your device |
-| Reports you file about a driver | Safety and conduct investigations by the taxi company |
-| Which taxi company your account is with | The company whose app you installed, or the one you chose or whose link you opened in the Vellon app — not by us tracking you |
+| Reports you file about a driver from the ride panel or ride history | Safety and conduct investigations by the taxi company |
+| Reports and blocks from the ride chat, by you or about you | Reviewed by Vellon within 24 hours. See [Reports and blocks in the ride chat](#reports-and-blocks-in-the-ride-chat) |
+| Which taxi companies you use | The companies you chose, or whose link you opened, in the Vellon app — not by us tracking you. Each one is added only when you open it and agree |
 
-**Your approximate location** is used once, when you open the map, to centre it
-and offer nearby pickup points. The passenger app does **not** track your
-location continuously and does not collect location in the background. You can
-decline the permission and type an address instead.
+**Your location** is used only while the app is open: to show the taxi
+companies that serve your area when you choose one, to centre the map, and to
+suggest your pickup point. It is not stored, except as the pickup address of a
+ride you book. The passenger app does **not** track your location continuously
+and does not collect location in the background. You can decline the permission,
+search for a company by name, and type an address instead.
 
 **Student discounts (only if you use them).** Verifying a student discount
 collects a **second, institutional email address** and which institution it
@@ -107,19 +111,31 @@ record, enrolment status, or grades.
 - **The taxi company's dispatch staff** can see your rides with that company,
   including addresses, fare, your name and your contact number — the same
   information a dispatcher would have written in a logbook.
-- **Card payments are made on the taxi company's own Stripe account.** If you
-  save a card, Stripe holds it for that company, together with your name and
-  mobile number, and the company can see your payments in its Stripe records:
-  amount, date, card brand, last four digits and cardholder name. The company
-  does not get your card number either.
+- **You save a card once, with Vellon.** When you save a card, Stripe stores it on
+  Vellon's own Stripe account, under a customer record with your name and, if you
+  gave one, your email address. That is what lets you use the same card with every
+  taxi company you ride with in the app.
+- **Card payments are made on the taxi company's own Stripe account.** The first
+  time a company needs your card, Stripe makes a copy of it on that company's
+  Stripe account, under a customer record there with your name and contact
+  details, and you are charged by the company. The company can see your payments
+  in its Stripe records: amount, date, card brand, last four digits and cardholder
+  name. Neither Vellon nor the company gets your card number. Removing a card in
+  the app removes it from Vellon's account and every company's copy.
 - **If you pay with Apple Pay**, the payment is set up between Apple and Stripe,
   and Apple's own privacy policy covers what Apple processes. We receive only the
   card brand, the last four digits and the fact that Apple Pay was used, so your
   receipt can show how you paid.
-- **Other taxi companies get nothing.** Companies using Vellon Dispatch are
-  separated at the database level and cannot see each other's passengers or
-  rides. Your account exists with one company only. If you use the app with a
-  second company, you have a separate account there, and the two share nothing.
+- **One Vellon account, many taxi companies.** You sign in once and can ride with
+  any taxi company that uses Vellon Dispatch. A company you have not used before
+  gets nothing until you open it in the app and agree; the app then shows you what
+  it will receive: your name, your mobile number, and your email address if you
+  gave one. Your name, email, language and notification settings are kept the same
+  at every company you use, so a change you make at one applies to all of them.
+- **Companies cannot see each other's rides.** Companies using Vellon Dispatch are
+  separated at the database level. Each company sees only the rides you take with
+  it, never the rides you take with another company, nor which other companies
+  you use.
 - **Vellon** can see ride and fare records, because our fee is a percentage of
   fares and because we operate and support the system.
 
@@ -178,6 +194,7 @@ tracked.
 | Push notification token | Ride offers are pushed to your device |
 | Star ratings and passenger reviews about you | You see your average score. Written comments go to the taxi company, not to you |
 | Passenger reports about you | Safety and conduct investigations by the taxi company |
+| Reports and blocks from the ride chat, by you or about you | Reviewed by Vellon within 24 hours. See [Reports and blocks in the ride chat](#reports-and-blocks-in-the-ride-chat) |
 | Messages between you and dispatch, and notices your company broadcasts to drivers | Day-to-day operational communication. **Dispatch chat is not private from your employer** — it is a record of the company's own conversations with you |
 
 **Drivers cannot be fully erased, and this is deliberate.** Completed trips are
@@ -188,6 +205,31 @@ vehicle details and device are removed, your login is closed, and your phone
 number is released so you can register again later — for example with a different
 taxi company. The trips themselves remain in your former company's records.
 See [Closing your account](#closing-your-account).
+
+---
+
+## Reports and blocks in the ride chat
+
+This applies to passengers and drivers alike. Either of you can report the other,
+or block them, from the ride chat.
+
+- **What a report records:** who filed it and who it is about, both names as they
+  were at that moment, the ride, the reason you chose, any comment you add, and a
+  copy of the other person's most recent messages on that ride (up to 20), kept
+  as evidence.
+- **A block** hides the other person's messages from you and stops either of you
+  messaging or calling the other, on that ride and on any later ride you share.
+  Blocking someone also files a report, so that it is reviewed.
+- **Who sees it:** Vellon is notified by email as soon as a report or block is
+  made, and reviews it within 24 hours. The taxi company's dispatch staff can also
+  see reports made on their company's rides. The person reported is not told who
+  reported them, and a blocked person is not told they were blocked.
+- **What we do with it:** decide whether the terms were broken and act on it,
+  which can include removing content and suspending or removing an account. See
+  the [Terms of Service](/terms).
+- **How long we keep it:** a report is kept as a safety record, even if either
+  person later deletes their account (see [Retention](#how-long-we-keep-things)).
+  A block stays in place for as long as both accounts exist.
 
 ---
 
@@ -227,7 +269,7 @@ to do its job.
 | Provider | What it handles | Where |
 |---|---|---|
 | **Supabase** (database, accounts, file storage) | Everything described above | **United States** (`us-east-1`) |
-| **Stripe** | Card payments, on the taxi company's own Stripe account | United States, with global processing |
+| **Stripe** | Saved cards, on Vellon's Stripe account; card payments, on the taxi company's own Stripe account | United States, with global processing |
 | **Twilio** | SMS codes and ride reminders; masked passenger–driver calls and texts | United States |
 | **Resend** | Emailed receipts, sign-in codes, and messages sent through our website forms | United States |
 | **Google Maps Platform** | Address search, distance and route calculation | Global |
@@ -266,12 +308,12 @@ of our last contact, or sooner if you ask.
 | Trip records, receipts and fares | **At least 6 years.** These are the taxi company's financial records, and Canadian tax law requires a business to keep its books and records for that long. We hold them on the company's behalf |
 | Driver location history — the trail of where a vehicle went while on shift | **12 months.** This is the taxi company's fleet record. A fare dispute, a passenger complaint, a card chargeback, or an insurance or legal claim about a specific trip can arrive months after it happened, and this is the only record of where the vehicle actually was. It is kept whether or not the vehicle was carrying a passenger at the time, because a question about a driver's whereabouts is not limited to the minutes they were on a fare |
 | Your current location | Overwritten continuously; only the latest position is kept as "where you are now" |
-| In-ride chat messages | Kept with the trip record |
+| In-ride chat messages | Kept with the trip record. Messages copied into a report are kept with the report |
 | Masked call and text records — that a call or text happened, and how long the line was open | Kept with the trip record. **The two real phone numbers are discarded as soon as the masked line closes**, so what remains does not say who the parties were reachable at |
 | Registrations started and never completed | Deleted automatically after 7 days |
 | Passenger account and profile | Until you delete it |
 | Driver account and profile | Until you delete it, then anonymised as described above |
-| Safety reports about a driver | Kept even if the person who filed them deletes their account, with the names recorded as they were when filed. A report of unsafe conduct must not disappear because someone closed an app |
+| Safety reports, including reports and blocks from the ride chat | Kept even if the person who filed them deletes their account, with the names recorded as they were when filed. A report of unsafe conduct must not disappear because someone closed an app |
 
 ---
 
@@ -302,11 +344,20 @@ receive are about a specific ride, or a code you asked for.
 
 You can delete your account yourself, in the app.
 
-- **Passengers:** Profile → Delete account. Your profile, saved cards and saved
-  places are deleted, the customer record Stripe holds for that company is deleted, and your
-  rides and reviews are detached from you so the taxi company's financial records
-  stay complete without naming you. You cannot delete mid-ride — finish or cancel
-  the ride first, because a live card hold must not be left attached to nobody.
+- **Passengers, leaving one company:** Account → Leave (the company's name). The
+  company comes off your list and stops sending you notifications. Nothing is
+  deleted: your rides with it and your saved cards stay, and you can come back by
+  opening the company again. You cannot leave during a ride or while you have a
+  ride booked with that company.
+- **Passengers, deleting your Vellon account:** Account → Delete Vellon account.
+  Your account at every taxi company you use is deleted, together with your
+  profile, saved cards and saved places. The customer records Stripe holds for
+  you, on Vellon's account and on each company's account, are deleted. Your rides
+  and reviews are detached from you, so each taxi company's financial records stay
+  complete without naming you. You cannot delete during a ride or while you have
+  rides booked: finish or cancel them first, because a live card hold must not be
+  left attached to nobody. If you also drive for a company, delete that account
+  from the driver app first.
 - **Drivers:** Profile → Delete account. Your account is anonymised and closed as
   described in the [Drivers](#drivers) section, and your phone number is released
   so you can sign up again later. If you are carrying a passenger, the request is

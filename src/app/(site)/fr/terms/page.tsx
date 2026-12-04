@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description:
     "Les conditions d'utilisation de l'application et du tableau de bord Vellon Dispatch.",
   alternates: {
-    canonical: "https://vellon.ca/fr/terms",
-    languages: { "en-CA": "https://vellon.ca/terms", "fr-CA": "https://vellon.ca/fr/terms" },
+    canonical: "https://dispatch.vellon.ca/fr/terms",
+    languages: { "en-CA": "https://dispatch.vellon.ca/terms", "fr-CA": "https://dispatch.vellon.ca/fr/terms" },
   },
 };
 

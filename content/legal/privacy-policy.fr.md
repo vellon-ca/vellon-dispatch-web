@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-**Date d'entrée en vigueur :** 1er octobre 2026 · **Dernière mise à jour :** 16 novembre 2026
+**Date d'entrée en vigueur :** 1er octobre 2026 · **Dernière mise à jour :** 4 décembre 2026
 
 *Cette version française est une traduction de la [version anglaise](/privacy). En
 cas de divergence entre les deux, la version anglaise prévaut, dans la mesure
@@ -40,9 +40,10 @@ travail et des positions des chauffeurs, c'est l'entreprise de taxi qui exerce
 le contrôle, et Vellon détient et traite ces renseignements **pour son compte et
 selon ses instructions**.
 
-**Vellon** est responsable des comptes et des identifiants — votre connexion, le
-jeton de notification de votre appareil et la sécurité de la plateforme
-elle-même — ainsi que des sites Web de Vellon.
+**Vellon** est responsable des comptes et des identifiants — votre compte Vellon
+et votre connexion, le profil que vous utilisez auprès de chaque entreprise de
+taxi, les cartes que vous enregistrez, le jeton de notification de votre appareil
+et la sécurité de la plateforme elle-même — ainsi que des sites Web de Vellon.
 
 En pratique : si vous voulez faire corriger le registre d'une course, c'est
 l'entreprise de taxi qui décide ; si vous voulez fermer votre compte, la
@@ -93,16 +94,19 @@ du système et non d'une promesse sur nos intentions.
 | Lieux enregistrés (domicile, travail, autres) | Seulement ceux que vous choisissez d'enregistrer, pour réserver plus vite |
 | Marque de la carte, quatre derniers chiffres, expiration, nom du titulaire | Pour que vous puissiez reconnaître et choisir une carte enregistrée. **Pas le numéro de carte** |
 | Évaluations en étoiles et avis écrits que vous soumettez | Montrés à l'entreprise de taxi ; les chauffeurs voient leur note, mais **pas** vos commentaires |
-| Messages échangés avec votre chauffeur pendant la course | Coordination du départ |
+| Messages échangés avec votre chauffeur pendant la course | Coordination du départ. Les mots offensants sont masqués automatiquement avant l'enregistrement du message, de sorte que le mot d'origine n'est pas conservé |
 | Jeton de notification poussée et préférences de notification | Pour envoyer les mises à jour de course à votre appareil |
-| Signalements que vous déposez au sujet d'un chauffeur | Enquêtes de l'entreprise de taxi en matière de sécurité et de conduite |
-| L'entreprise de taxi auprès de laquelle vous avez un compte | L'entreprise dont vous avez installé l'application, ou celle que vous avez choisie ou dont vous avez ouvert le lien dans l'application Vellon — et non un suivi de notre part |
+| Signalements que vous déposez au sujet d'un chauffeur depuis le volet de la course ou l'historique des courses | Enquêtes de l'entreprise de taxi en matière de sécurité et de conduite |
+| Signalements et blocages faits depuis le clavardage de la course, par vous ou à votre sujet | Examinés par Vellon dans les 24 heures. Voir [Signalements et blocages dans le clavardage de la course](#signalements-et-blocages-dans-le-clavardage-de-la-course) |
+| Les entreprises de taxi que vous utilisez | Celles que vous avez choisies, ou dont vous avez ouvert le lien, dans l'application Vellon — et non un suivi de notre part. Chacune n'est ajoutée que lorsque vous l'ouvrez et donnez votre accord |
 
-**Votre position approximative** est utilisée une seule fois, à l'ouverture de la
-carte, pour la centrer et proposer des points de départ à proximité.
+**Votre position** n'est utilisée que lorsque l'application est ouverte : pour
+afficher les entreprises de taxi qui desservent votre secteur au moment de choisir
+la vôtre, pour centrer la carte et pour suggérer votre point de départ. Elle n'est
+pas conservée, sauf comme adresse de départ d'une course que vous réservez.
 L'application passager ne suit **pas** votre position en continu et ne recueille
-aucune position en arrière-plan. Vous pouvez refuser l'autorisation et saisir une
-adresse à la place.
+aucune position en arrière-plan. Vous pouvez refuser l'autorisation, chercher une
+entreprise par son nom et saisir une adresse à la place.
 
 **Rabais étudiants (seulement si vous les utilisez).** La vérification d'un rabais
 étudiant recueille une **deuxième adresse courriel, celle de votre
@@ -123,22 +127,38 @@ votre statut d'inscription, ni vos notes.
   avec cette entreprise, y compris les adresses, le tarif, votre nom et votre
   numéro — les mêmes renseignements qu'un répartiteur aurait notés dans un
   registre.
+- **Vous enregistrez une carte une seule fois, auprès de Vellon.** Lorsque vous
+  enregistrez une carte, Stripe la conserve sur le compte Stripe de Vellon, dans
+  une fiche client contenant votre nom et, si vous l'avez fournie, votre adresse
+  courriel. C'est ce qui vous permet d'utiliser la même carte auprès de chaque
+  entreprise de taxi avec laquelle vous voyagez dans l'application.
 - **Les paiements par carte sont effectués sur le compte Stripe de l'entreprise
-  de taxi elle-même.** Si vous enregistrez une carte, Stripe la conserve pour
-  cette entreprise, avec votre nom et votre numéro de cellulaire, et l'entreprise
-  peut voir vos paiements dans ses registres Stripe : montant, date, marque de la
-  carte, quatre derniers chiffres et nom du titulaire. L'entreprise n'obtient pas
-  non plus votre numéro de carte.
+  de taxi elle-même.** La première fois qu'une entreprise a besoin de votre carte,
+  Stripe en crée une copie sur le compte Stripe de cette entreprise, dans une
+  fiche client contenant votre nom et vos coordonnées, et c'est l'entreprise qui
+  vous facture. L'entreprise peut voir vos paiements dans ses registres Stripe :
+  montant, date, marque de la carte, quatre derniers chiffres et nom du titulaire.
+  Ni Vellon ni l'entreprise n'obtiennent votre numéro de carte. Retirer une carte
+  dans l'application la retire du compte de Vellon et de toutes les copies des
+  entreprises.
 - **Si vous payez avec Apple Pay**, le paiement est établi entre Apple et Stripe,
   et la politique de confidentialité d'Apple encadre ce qu'Apple traite. Nous ne
   recevons que la marque de la carte, ses quatre derniers chiffres et le fait
   qu'Apple Pay a été utilisé, afin que votre reçu indique comment vous avez payé.
-- **Les autres entreprises de taxi n'obtiennent rien.** Les entreprises qui
-  utilisent Vellon Dispatch sont séparées au niveau même de la base de données et
-  ne peuvent pas voir les passagers ni les courses les unes des autres. Votre
-  compte n'existe qu'auprès d'une seule entreprise. Si vous utilisez
-  l'application avec une deuxième entreprise, vous y avez un compte distinct, et
-  les deux ne partagent rien.
+- **Un seul compte Vellon, plusieurs entreprises de taxi.** Vous vous connectez
+  une seule fois et pouvez voyager avec toute entreprise de taxi qui utilise
+  Vellon Dispatch. Une entreprise que vous n'avez jamais utilisée n'obtient rien
+  tant que vous ne l'ouvrez pas dans l'application et ne donnez pas votre accord;
+  l'application vous montre alors ce qu'elle recevra : votre nom, votre numéro de
+  cellulaire et votre adresse courriel si vous l'avez fournie. Votre nom, votre
+  courriel, votre langue et vos réglages de notification sont les mêmes auprès de
+  chaque entreprise que vous utilisez : une modification faite auprès de l'une
+  s'applique à toutes.
+- **Les entreprises ne voient pas les courses les unes des autres.** Les
+  entreprises qui utilisent Vellon Dispatch sont séparées au niveau même de la
+  base de données. Chacune ne voit que les courses que vous faites avec elle,
+  jamais celles que vous faites avec une autre entreprise, ni les autres
+  entreprises que vous utilisez.
 - **Vellon** peut voir les registres de courses et de tarifs, parce que nos frais
   correspondent à un pourcentage des tarifs et parce que nous exploitons le
   système et en assurons le soutien.
@@ -202,6 +222,7 @@ Pour cesser d'être suivi, il suffit de vous mettre hors ligne.
 | Jeton de notification poussée | Les offres de course sont envoyées à votre appareil |
 | Évaluations en étoiles et avis de passagers à votre sujet | Vous voyez votre note moyenne. Les commentaires écrits sont transmis à l'entreprise de taxi, pas à vous |
 | Signalements de passagers à votre sujet | Enquêtes de l'entreprise de taxi en matière de sécurité et de conduite |
+| Signalements et blocages faits depuis le clavardage de la course, par vous ou à votre sujet | Examinés par Vellon dans les 24 heures. Voir [Signalements et blocages dans le clavardage de la course](#signalements-et-blocages-dans-le-clavardage-de-la-course) |
 | Messages entre vous et la centrale, et avis que votre entreprise diffuse aux chauffeurs | Communications courantes d'exploitation. **Le clavardage avec la centrale n'est pas privé à l'égard de votre employeur** — il s'agit d'un registre des échanges de l'entreprise avec vous |
 
 **Les chauffeurs ne peuvent pas être effacés complètement, et c'est voulu.** Les
@@ -214,6 +235,35 @@ est fermée et votre numéro de téléphone est libéré pour que vous puissiez 
 inscrire de nouveau plus tard — par exemple auprès d'une autre entreprise de
 taxi. Les courses elles-mêmes demeurent dans les registres de votre ancienne
 entreprise. Voir [Fermer votre compte](#fermer-votre-compte).
+
+---
+
+## Signalements et blocages dans le clavardage de la course
+
+Cette section s'applique autant aux passagers qu'aux chauffeurs. L'un comme
+l'autre peut signaler ou bloquer l'autre depuis le clavardage de la course.
+
+- **Ce qu'un signalement enregistre :** qui l'a déposé et qui il vise, les deux
+  noms tels qu'ils étaient à ce moment, la course, le motif choisi, le commentaire
+  que vous ajoutez, le cas échéant, et une copie des messages les plus récents de
+  l'autre personne pendant cette course (jusqu'à 20), conservée comme preuve.
+- **Un blocage** masque les messages de l'autre personne et empêche chacun de
+  vous d'écrire à l'autre ou de l'appeler, pendant cette course et pendant toute
+  course ultérieure que vous partagez. Bloquer quelqu'un dépose aussi un
+  signalement, pour qu'il soit examiné.
+- **Qui le voit :** Vellon en est avisée par courriel dès qu'un signalement ou un
+  blocage est fait, et l'examine dans les 24 heures. Le personnel de la centrale
+  de l'entreprise de taxi peut aussi voir les signalements faits sur les courses
+  de son entreprise. La personne signalée n'apprend pas qui l'a signalée, et une
+  personne bloquée n'est pas avisée qu'elle l'a été.
+- **Ce que nous en faisons :** nous déterminons si les conditions ont été
+  enfreintes et nous agissons, ce qui peut aller jusqu'au retrait du contenu et à
+  la suspension ou la suppression d'un compte. Voir les
+  [Conditions d'utilisation](/fr/terms).
+- **Combien de temps nous le conservons :** un signalement est conservé comme
+  registre de sécurité, même si l'une des deux personnes supprime ensuite son
+  compte (voir [Conservation](#combien-de-temps-nous-conservons-les-renseignements)).
+  Un blocage reste en place tant que les deux comptes existent.
 
 ---
 
@@ -259,7 +309,7 @@ reçoit que ce dont il a besoin pour faire son travail.
 | Fournisseur | Ce dont il s'occupe | Où |
 |---|---|---|
 | **Supabase** (base de données, comptes, stockage de fichiers) | Tout ce qui est décrit ci-dessus | **États-Unis** (`us-east-1`) |
-| **Stripe** | Paiements par carte, sur le compte Stripe de l'entreprise de taxi | États-Unis, avec traitement à l'échelle mondiale |
+| **Stripe** | Cartes enregistrées, sur le compte Stripe de Vellon; paiements par carte, sur le compte Stripe de l'entreprise de taxi | États-Unis, avec traitement à l'échelle mondiale |
 | **Twilio** | Codes par texto et rappels de course ; appels et textos masqués entre passagers et chauffeurs | États-Unis |
 | **Resend** | Reçus et codes de connexion par courriel, et messages envoyés au moyen des formulaires de nos sites | États-Unis |
 | **Google Maps Platform** | Recherche d'adresses, calcul de distances et d'itinéraires | Mondial |
@@ -303,12 +353,12 @@ plus tôt si vous le demandez.
 | Registres de courses, reçus et tarifs | **Au moins 6 ans.** Ce sont les registres financiers de l'entreprise de taxi, et les lois fiscales canadiennes obligent une entreprise à conserver ses livres et registres pendant cette durée. Nous les détenons pour le compte de l'entreprise |
 | Historique des positions des chauffeurs — la trace des déplacements d'un véhicule pendant un quart | **12 mois.** C'est le registre de flotte de l'entreprise de taxi. La contestation d'un tarif, la plainte d'un passager, une rétrofacturation ou une réclamation d'assurance ou en justice visant une course précise peut survenir des mois après les faits, et il s'agit du seul registre de l'endroit où se trouvait réellement le véhicule. Il est conservé que le véhicule ait transporté ou non un passager à ce moment-là, parce qu'une question sur les déplacements d'un chauffeur ne se limite pas aux minutes pendant lesquelles il effectuait une course |
 | Votre position actuelle | Remplacée en continu ; seule la dernière position est conservée comme « l'endroit où vous êtes maintenant » |
-| Messages échangés pendant une course | Conservés avec le registre de la course |
+| Messages échangés pendant une course | Conservés avec le registre de la course. Les messages copiés dans un signalement sont conservés avec celui-ci |
 | Registres des appels et des textos masqués — le fait qu'un appel ou un texto a eu lieu, et la durée d'ouverture de la ligne | Conservés avec le registre de la course. **Les deux vrais numéros de téléphone sont supprimés dès la fermeture de la ligne masquée**, de sorte que ce qui reste n'indique pas à quels numéros les parties pouvaient être jointes |
 | Inscriptions commencées et jamais terminées | Supprimées automatiquement après 7 jours |
 | Compte et profil de passager | Jusqu'à ce que vous le supprimiez |
 | Compte et profil de chauffeur | Jusqu'à ce que vous le supprimiez ; il est ensuite anonymisé comme il est décrit ci-dessus |
-| Signalements de sécurité au sujet d'un chauffeur | Conservés même si la personne qui les a déposés supprime son compte, avec les noms tels qu'ils étaient au moment du dépôt. Le signalement d'une conduite dangereuse ne doit pas disparaître parce que quelqu'un a fermé une application |
+| Signalements de sécurité, y compris les signalements et blocages faits depuis le clavardage de la course | Conservés même si la personne qui les a déposés supprime son compte, avec les noms tels qu'ils étaient au moment du dépôt. Le signalement d'une conduite dangereuse ne doit pas disparaître parce que quelqu'un a fermé une application |
 
 ---
 
@@ -345,13 +395,23 @@ avez demandé.
 
 Vous pouvez supprimer votre compte vous-même, dans l'application.
 
-- **Passagers :** Profil → Supprimer le compte. Votre profil, vos cartes
-  enregistrées et vos lieux enregistrés sont supprimés, la fiche client que Stripe
-  détient pour cette entreprise est supprimée, et vos courses et vos avis sont
-  détachés de vous, de sorte que les registres financiers de l'entreprise de taxi
-  restent complets sans vous nommer. Vous ne pouvez pas supprimer votre compte en
-  cours de course — terminez ou annulez d'abord la course, car une retenue active
-  sur une carte ne doit pas se retrouver rattachée à personne.
+- **Passagers, quitter une entreprise :** Compte → Quitter (nom de l'entreprise).
+  L'entreprise est retirée de votre liste et cesse de vous envoyer des
+  notifications. Rien n'est supprimé : vos courses avec elle et vos cartes
+  enregistrées sont conservées, et vous pouvez revenir en ouvrant de nouveau
+  l'entreprise. Vous ne pouvez pas la quitter pendant une course ni si vous avez
+  une course réservée avec elle.
+- **Passagers, supprimer votre compte Vellon :** Compte → Supprimer le compte
+  Vellon. Votre compte auprès de chaque entreprise de taxi que vous utilisez est
+  supprimé, avec votre profil, vos cartes enregistrées et vos lieux enregistrés.
+  Les fiches client que Stripe détient pour vous, sur le compte de Vellon et sur
+  celui de chaque entreprise, sont supprimées. Vos courses et vos avis sont
+  détachés de vous, de sorte que les registres financiers de chaque entreprise de
+  taxi restent complets sans vous nommer. Vous ne pouvez pas supprimer votre
+  compte pendant une course ni si vous avez des courses réservées : terminez-les
+  ou annulez-les d'abord, car une retenue active sur une carte ne doit pas se
+  retrouver rattachée à personne. Si vous conduisez aussi pour une entreprise,
+  supprimez d'abord ce compte dans l'application chauffeur.
 - **Chauffeurs :** Profil → Supprimer le compte. Votre compte est anonymisé et
   fermé comme il est décrit dans la section [Chauffeurs](#chauffeurs), et votre
   numéro de téléphone est libéré pour que vous puissiez vous inscrire de nouveau
