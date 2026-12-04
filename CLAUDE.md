@@ -31,6 +31,12 @@ for middleware):
   first path segments a company can never use. Keep it in step with the database
   check on `companies.slug`.
 - The product site never serves `/go` (proxy returns 404): one copy of every link.
+- **Install match** (iOS has no install referrer): the link page's store badges
+  beacon `go.vellon.ca/api/tap` (`src/app/go/api/tap/route.ts`), which relays
+  `{ slug, ip }` to mgcj-app's `company-link` with `x-internal-key`. Same-site on
+  purpose: Safari's default Hide IP Address relays requests to other sites
+  (supabase.co) but not to this one. Needs `INTERNAL_API_KEY` (= prod Supabase's
+  INTERNAL_API_KEY) in Vercel, Production; without it the route does nothing.
 - **A static file a go.vellon.ca page shows goes under `public/media/`.** The proxy
   rewrites every other go.vellon.ca path to a `/go` route (404); `media` is a reserved
   company slug, so it can never collide with a link. (The store badges 404'd there
