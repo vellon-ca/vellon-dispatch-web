@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description:
     "The terms for using the Vellon Dispatch app and dashboard — what Vellon is responsible for, what the taxi company is responsible for, and how fares, accounts and payments work.",
   alternates: {
-    canonical: "https://vellon.ca/terms",
-    languages: { "en-CA": "https://vellon.ca/terms", "fr-CA": "https://vellon.ca/fr/terms" },
+    canonical: "https://dispatch.vellon.ca/terms",
+    languages: { "en-CA": "https://dispatch.vellon.ca/terms", "fr-CA": "https://dispatch.vellon.ca/fr/terms" },
   },
 };
 

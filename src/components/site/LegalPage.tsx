@@ -4,12 +4,9 @@ import { renderLegalDoc } from "@/lib/legalDoc";
 /* A legal document in this site's look, rendered at build time from
    content/legal/<doc>.md.
 
-   Those four files are byte-identical copies of vellon-webpage's
-   content/legal/. vellon.ca/privacy and /terms stay the canonical addresses
-   until the app in review is approved (the app and the store listings link
-   there), so every page here sets its canonical to the vellon.ca page and is
-   left out of this site's sitemap. Until the move, an edit to the text goes
-   into BOTH repos in the same change. */
+   These are the canonical privacy policy and terms (moved from vellon.ca
+   2026-12-04): the app, the store listings and go.vellon.ca link here, and
+   the pages are in this site's sitemap. */
 export function LegalPage({ doc, lang }: { doc: "privacy-policy" | "terms-of-service"; lang: "en" | "fr" }) {
   const html = renderLegalDoc(lang === "fr" ? `${doc}.fr` : doc);
   const path = doc === "privacy-policy" ? "privacy" : "terms";

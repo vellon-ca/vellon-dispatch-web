@@ -6,7 +6,7 @@ import Link from "next/link";
    and developer, gives the steps, and says what is deleted and what is kept.
    Requests by email are handled by hand for now (Victor, 2026-11-10).
 
-   Every "kept" line restates vellon.ca/privacy ("How long we keep things",
+   Every "kept" line restates /privacy ("How long we keep things",
    "Closing your account"). Change them together, or the two disagree. */
 
 export const metadata: Metadata = {
@@ -39,8 +39,9 @@ export default function DeleteAccountPage() {
         <p className="lede mt-6 text-pretty">
           This page is for the <strong className="text-fg">Vellon</strong> taxi
           booking app by Vellon, used by passengers and drivers of taxi
-          companies that run on Vellon Dispatch. Your account with each taxi
-          company is separate, so deleting one leaves any others untouched.
+          companies that run on Vellon Dispatch. One Vellon account works with
+          every taxi company you ride with, so deleting it closes your account
+          at all of them.
         </p>
 
         <div className="mt-12 space-y-12">
@@ -48,8 +49,11 @@ export default function DeleteAccountPage() {
             <ol className="list-decimal space-y-2 pl-5">
               <li>
                 <span className="text-fg">Passengers:</span> tap your profile
-                picture, then <span className="text-fg">Profile</span>, then{" "}
-                <span className="text-fg">Delete account</span>.
+                picture, then{" "}
+                <span className="text-fg">Delete Vellon account</span> at the
+                bottom. To stop using one company without deleting anything, tap{" "}
+                <span className="text-fg">Leave</span> and the company&rsquo;s
+                name instead.
               </li>
               <li>
                 <span className="text-fg">Drivers:</span> tap your profile
@@ -58,8 +62,8 @@ export default function DeleteAccountPage() {
               </li>
             </ol>
             <p>
-              It takes effect immediately. A passenger with a ride in progress is
-              asked to finish or cancel it first; a driver carrying a passenger
+              It takes effect immediately. A passenger with a ride in progress
+              or booked is asked to finish or cancel it first; a driver carrying a passenger
               has the request completed as soon as that trip ends.
             </p>
           </Section>
@@ -85,8 +89,9 @@ export default function DeleteAccountPage() {
 
           <Section title="What is deleted">
             <ul className="list-disc space-y-2 pl-5">
+              <li>Your account at every taxi company you use.</li>
               <li>Your profile: name, phone number, email address and photo.</li>
-              <li>Saved places and saved payment cards, including the customer record held by our payment processor, Stripe.</li>
+              <li>Saved places and saved payment cards, including the customer records held by our payment processor, Stripe, on Vellon&rsquo;s account and on each taxi company&rsquo;s.</li>
               <li>Your sign-in, and your device&rsquo;s notification token.</li>
             </ul>
           </Section>

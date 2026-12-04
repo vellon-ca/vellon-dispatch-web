@@ -8,8 +8,8 @@ export const metadata: Metadata = {
   description:
     "Comment Vellon Dispatch traite les renseignements des passagers, des chauffeurs et du personnel de la centrale : ce qui est recueilli, à qui c'est communiqué, où c'est conservé et comment le faire supprimer.",
   alternates: {
-    canonical: "https://vellon.ca/fr/privacy",
-    languages: { "en-CA": "https://vellon.ca/privacy", "fr-CA": "https://vellon.ca/fr/privacy" },
+    canonical: "https://dispatch.vellon.ca/fr/privacy",
+    languages: { "en-CA": "https://dispatch.vellon.ca/privacy", "fr-CA": "https://dispatch.vellon.ca/fr/privacy" },
   },
 };
 
