@@ -95,6 +95,8 @@ ride you book. The passenger app does **not** track your location continuously
 and does not collect location in the background. You can decline the permission,
 search for a company by name, and type an address instead.
 
+**Company links.** If you tap a store button on a taxi company's link page (go.vellon.ca), we keep your internet address and which company it was for up to one hour, so the app can open that company when you first launch it. Nothing else about you or your device is kept, and it is then deleted.
+
 **Student discounts (only if you use them).** Verifying a student discount
 collects a **second, institutional email address** and which institution it
 belongs to, separately from your account email. We send a one-time code to that

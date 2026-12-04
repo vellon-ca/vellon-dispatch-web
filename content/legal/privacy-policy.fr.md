@@ -108,6 +108,8 @@ L'application passager ne suit **pas** votre position en continu et ne recueille
 aucune position en arrière-plan. Vous pouvez refuser l'autorisation, chercher une
 entreprise par son nom et saisir une adresse à la place.
 
+**Liens des entreprises.** Si vous touchez un bouton de boutique d'applications sur la page de lien d'une entreprise de taxi (go.vellon.ca), nous conservons votre adresse Internet et l'entreprise en question pendant au plus une heure, afin que l'application puisse ouvrir cette entreprise à son premier lancement. Rien d'autre sur vous ou votre appareil n'est conservé, et ces données sont ensuite supprimées.
+
 **Rabais étudiants (seulement si vous les utilisez).** La vérification d'un rabais
 étudiant recueille une **deuxième adresse courriel, celle de votre
 établissement**, ainsi que le nom de cet établissement, séparément du courriel de
