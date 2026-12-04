@@ -31,6 +31,10 @@ for middleware):
   first path segments a company can never use. Keep it in step with the database
   check on `companies.slug`.
 - The product site never serves `/go` (proxy returns 404): one copy of every link.
+- **A static file a go.vellon.ca page shows goes under `public/media/`.** The proxy
+  rewrites every other go.vellon.ca path to a `/go` route (404); `media` is a reserved
+  company slug, so it can never collide with a link. (The store badges 404'd there
+  from `/badges/` on 2026-12-04.)
 - go.vellon.ca links to this site's /privacy and /terms (`src/lib/site.ts`). The
   product site has its own contact, demo and legal pages (below).
 - `globals.css` and `Reveal` are shared with go.vellon.ca, whose
