@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RESERVED_SLUGS } from "@/lib/app";
-import { COMPANY_LINK_ENDPOINT, getCompany, isSlugShaped } from "@/lib/companies";
+import { getCompany, isSlugShaped } from "@/lib/companies";
 import { StoreButtons } from "@/components/go/StoreButtons";
 import { GetTheApp } from "@/components/go/GetTheApp";
 import { TapBeacon } from "@/components/go/TapBeacon";
@@ -70,7 +70,7 @@ export default async function CompanyLink({ params }: Props) {
       </p>
 
       <div className="mt-10">
-        <TapBeacon endpoint={COMPANY_LINK_ENDPOINT} slug={company.slug}>
+        <TapBeacon endpoint="/api/tap" slug={company.slug}>
           <StoreButtons slug={company.slug} />
         </TapBeacon>
       </div>
