@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PRODUCT_PAGES, TOP_PAGES } from "@/lib/nav";
 import { DASHBOARD_URL, LINKEDIN_URL, VELLON_URL } from "@/lib/site";
-import { APP_STORE_URL, PLAY_LISTED, PLAY_STORE_BASE } from "@/lib/app";
+import { StoreBadges } from "@/components/StoreBadges";
 import { LinkedInIcon } from "./LinkedInIcon";
 
 export function SiteFooter() {
@@ -38,12 +38,7 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-col gap-2.5">
           <p className="text-fg-3">Get the app</p>
-          {APP_STORE_URL ? (
-            <a href={APP_STORE_URL} className="hover:text-[var(--accent)]">App Store</a>
-          ) : null}
-          {PLAY_LISTED ? (
-            <a href={PLAY_STORE_BASE} className="hover:text-[var(--accent)]">Google Play</a>
-          ) : null}
+          <StoreBadges stacked />
         </div>
         <div className="flex flex-col gap-2.5">
           <p className="text-fg-3">Help</p>

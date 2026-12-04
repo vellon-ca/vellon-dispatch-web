@@ -4,7 +4,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { PhotoSlot } from "./Frames";
 import { ProductIcon } from "./SiteNav";
 import { PRODUCT_PAGES } from "@/lib/nav";
-import { APP_STORE_URL, PLAY_LISTED, PLAY_STORE_BASE } from "@/lib/app";
+import { StoreBadges } from "@/components/StoreBadges";
 
 export type Feature = { title: string; body: string };
 
@@ -32,8 +32,8 @@ export function ProductPage({
   gallery?: ReactNode;
   photo: { src?: string; brief: string; alt?: string; position?: string };
   band: { title: string; body: string };
-  /* The passenger and driver apps are one store app: a quiet "Get the app"
-     line under the hero buttons, for a company's riders and drivers. */
+  /* The passenger and driver apps are one store app: its store badges under
+     the hero buttons, for a company's riders and drivers. */
   getApp?: boolean;
 }) {
   const others = PRODUCT_PAGES.filter((p) => p.href !== path);
@@ -53,7 +53,7 @@ export function ProductPage({
               How pricing works
             </Link>
           </div>
-          {getApp ? <GetAppLine /> : null}
+          {getApp ? <StoreBadges className="mt-6" /> : null}
         </Reveal>
         <Reveal delay={0.12}>{visual}</Reveal>
       </section>
@@ -120,23 +120,3 @@ export function ProductPage({
   );
 }
 
-function GetAppLine() {
-  const stores = [
-    { label: "App Store", href: APP_STORE_URL },
-    { label: "Google Play", href: PLAY_LISTED ? PLAY_STORE_BASE : null },
-  ].filter((s): s is { label: string; href: string } => !!s.href);
-  if (stores.length === 0) return null;
-  return (
-    <p className="mt-5 text-sm text-fg-3">
-      Get the app:{" "}
-      {stores.map((s, i) => (
-        <span key={s.label}>
-          {i > 0 ? " · " : null}
-          <a href={s.href} className="font-semibold text-fg underline underline-offset-2 hover:text-[var(--accent)]">
-            {s.label}
-          </a>
-        </span>
-      ))}
-    </p>
-  );
-}
