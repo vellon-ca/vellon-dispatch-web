@@ -66,8 +66,9 @@ turn light inside it. **Nothing in the redesign may touch the root layout,
   the app review): canonical URLs point here, the pages are in the sitemap, the
   app (`mgcj-app/src/lib/legalLinks.ts`) and go.vellon.ca link here. Copied from
   vellon-webpage's latest on the move (md5 privacy en `ceb0bc93`, fr `040e9bfd`,
-  terms en `d05165f1`, fr `68912ec6`). Edit the text HERE; while vellon-webpage
-  still serves its own copy, mirror the edit there or redirect it.
+  terms en `d05165f1`, fr `68912ec6`). Edit the text HERE (vellon-webpage no longer has a copy).
+  `npm run check:legal` is the EN/FR shape check (moved here from vellon-webpage);
+  run it after any edit. vellon.ca/privacy, /terms and /fr/* 308 here.
   `/delete-account` restates the policy's deletion and retention lines; change
   them together.
 - **`/demo` and `/contact`** are server actions in `lib/forms.ts` that email
