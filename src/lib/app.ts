@@ -22,8 +22,9 @@ export const ANDROID_SHA256 = [
 ];
 
 /* Store listings. null until the app is published; the link pages show
-   "coming soon" in place of a badge while a value is null. */
-export const APP_STORE_URL: string | null = null;
+   "coming soon" in place of a badge while a value is null. App Store: approved
+   and released 2026-12-04 (Apple ID 6828111403). */
+export const APP_STORE_URL: string | null = "https://apps.apple.com/ca/app/vellon/id6828111403";
 export const PLAY_STORE_BASE = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
 export const PLAY_LISTED = true;
 

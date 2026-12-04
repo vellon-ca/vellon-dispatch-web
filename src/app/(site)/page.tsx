@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { PhoneFrame, PhotoSlot, ScreenFrame } from "@/components/site/Frames";
 import { DEMO_CAPTION, PHOTOS, SHOTS } from "@/lib/media";
+import { StoreBadges } from "@/components/StoreBadges";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -198,6 +199,27 @@ export default function HomePage() {
             </StaggerItem>
           ))}
         </Stagger>
+      </section>
+
+      {/* ---------- Get the app ---------- */}
+      <section className="mx-auto max-w-[77.5rem] px-4 pt-28 sm:px-6 md:pt-36">
+        <Reveal>
+          <div className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-3xl bg-surface px-7 pt-10 md:grid-cols-2 md:px-14 md:pt-14">
+            <div className="pb-2 md:pb-14">
+              <p className="text-sm font-semibold text-[var(--accent)]">Get the app</p>
+              <h2 className="font-display h-section mt-3 max-w-[14ch]">One app for riders and drivers.</h2>
+              <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-fg-2">
+                Passengers book with their taxi company and drivers take the rides, in the same
+                free app for iPhone and Android.
+              </p>
+              <StoreBadges className="mt-8" />
+            </div>
+            <div className="flex items-end justify-center gap-4 self-end">
+              <PhoneFrame {...SHOTS.pHome} className="w-[44%] max-w-[230px] translate-y-6" sizes="(min-width: 768px) 230px, 40vw" />
+              <PhoneFrame {...SHOTS.dOffer} className="w-[44%] max-w-[230px] translate-y-14" sizes="(min-width: 768px) 230px, 40vw" />
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* ---------- Closing band ---------- */}

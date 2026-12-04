@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function PassengerAppPage() {
   return (
     <ProductPage
+      getApp
       path="/passenger-app"
       eyebrow="The passenger app"
       title="Booking a taxi, the way people expect it now."

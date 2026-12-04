@@ -4,6 +4,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { PhotoSlot } from "./Frames";
 import { ProductIcon } from "./SiteNav";
 import { PRODUCT_PAGES } from "@/lib/nav";
+import { StoreBadges } from "@/components/StoreBadges";
 
 export type Feature = { title: string; body: string };
 
@@ -19,6 +20,7 @@ export function ProductPage({
   gallery,
   photo,
   band,
+  getApp = false,
 }: {
   path: string;
   eyebrow: string;
@@ -30,6 +32,9 @@ export function ProductPage({
   gallery?: ReactNode;
   photo: { src?: string; brief: string; alt?: string; position?: string };
   band: { title: string; body: string };
+  /* The passenger and driver apps are one store app: its store badges under
+     the hero buttons, for a company's riders and drivers. */
+  getApp?: boolean;
 }) {
   const others = PRODUCT_PAGES.filter((p) => p.href !== path);
 
@@ -48,6 +53,7 @@ export function ProductPage({
               How pricing works
             </Link>
           </div>
+          {getApp ? <StoreBadges className="mt-6" /> : null}
         </Reveal>
         <Reveal delay={0.12}>{visual}</Reveal>
       </section>
@@ -113,3 +119,4 @@ export function ProductPage({
     </>
   );
 }
+
