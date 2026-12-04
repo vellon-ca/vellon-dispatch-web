@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function DriverAppPage() {
   return (
     <ProductPage
+      getApp
       path="/driver-app"
       eyebrow="The driver app"
       title="Everything the driver needs, nothing they don't."
