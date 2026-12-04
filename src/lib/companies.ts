@@ -16,6 +16,10 @@ const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 
 const SLUG_SHAPE = /^[a-z0-9][a-z0-9-]{0,62}$/;
 
+/* The install-match function (mgcj-app supabase/functions/company-link): the
+   link page's store badges report a tap to it. Null when not configured. */
+export const COMPANY_LINK_ENDPOINT = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/company-link` : null;
+
 export function isSlugShaped(s: string): boolean {
   return SLUG_SHAPE.test(s);
 }

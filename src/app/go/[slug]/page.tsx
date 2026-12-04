@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RESERVED_SLUGS } from "@/lib/app";
-import { getCompany, isSlugShaped } from "@/lib/companies";
+import { COMPANY_LINK_ENDPOINT, getCompany, isSlugShaped } from "@/lib/companies";
 import { StoreButtons } from "@/components/go/StoreButtons";
 import { GetTheApp } from "@/components/go/GetTheApp";
+import { TapBeacon } from "@/components/go/TapBeacon";
 
 /* go.vellon.ca/<slug>: one taxi company's link. With the app installed the
    phone opens the app straight to the company (universal link / App Link) and
@@ -69,8 +70,21 @@ export default async function CompanyLink({ params }: Props) {
       </p>
 
       <div className="mt-10">
-        <StoreButtons slug={company.slug} />
+        <TapBeacon endpoint={COMPANY_LINK_ENDPOINT} slug={company.slug}>
+          <StoreButtons slug={company.slug} />
+        </TapBeacon>
       </div>
+
+      {/* Installed from here and came back, or had the app already: the app's
+          own scheme, because Safari keeps a go.vellon.ca link tapped on a
+          go.vellon.ca page in the browser. The app accepts exactly
+          vellondispatch://open/<slug> (mgcj-app src/lib/companyLink.ts). */}
+      <p className="mt-8 text-[0.9375rem] text-fg-2">
+        Already have the app?{" "}
+        <a href={`vellondispatch://open/${company.slug}`} className="link-draw font-semibold text-fg">
+          Open {company.name} in the app
+        </a>
+      </p>
     </>
   );
 }
