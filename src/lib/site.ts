@@ -1,10 +1,14 @@
 /* Where this site sends people that it does not serve itself. The company
-   pages (contact, legal) stay on vellon.ca: Vellon is the vendor, Dispatch is
-   one of its products, and there is one contact form and one set of terms. */
+   contact page stays on vellon.ca. The privacy policy and terms live on the
+   product site (moved from vellon.ca after the app review, 2026-12-04); the
+   app links there too. */
 export const VELLON_URL = "https://vellon.ca";
 export const CONTACT_URL = `${VELLON_URL}/contact`;
-export const PRIVACY_URL = `${VELLON_URL}/privacy`;
-export const TERMS_URL = `${VELLON_URL}/terms`;
+export const PRIVACY_URL = "https://dispatch.vellon.ca/privacy";
+export const TERMS_URL = "https://dispatch.vellon.ca/terms";
+
+/* Vellon's LinkedIn page: the footer link and the structured data's sameAs. */
+export const LINKEDIN_URL = "https://www.linkedin.com/company/vellon-inc";
 
 /* The dispatch board. Staff only: nothing a passenger opens may point here. */
 export const DASHBOARD_URL = "https://dashboard.vellon.ca";
