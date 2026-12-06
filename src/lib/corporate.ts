@@ -31,14 +31,20 @@ export function corporateClient(): SupabaseClient | null {
 export type ManagedAccount = {
   account_id: string;
   account_name: string;
-  account_status: "active" | "suspended";
+  /** closed: read-only, listed for the business's own managers so its
+   *  statements stay readable (mgcj-app 20261205070000). */
+  account_status: "active" | "suspended" | "closed";
   join_domain: string | null;
   company_name: string;
   company_slug: string;
-  manager_id: string;
+  /** Null on a closed account: nobody manages it any more. */
+  manager_id: string | null;
   /** The organisation it sits under; null until its manager first places it. */
   business_id: string | null;
   business_name: string | null;
+  /** Set on a closed account only. */
+  closed_at: string | null;
+  owing_cents: number | null;
 };
 
 /** ba_card_view: the account's card and what the Card page leads with. */

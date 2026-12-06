@@ -12,6 +12,8 @@ type Usage = { used_cents: number; monthly_limit_cents: number | null; month: st
 export default function Statements({
   supabase, account, onOpen,
 }: { supabase: SupabaseClient; account: ManagedAccount; onOpen: (id: string) => void }) {
+  // A closed account: every ride is on a statement; there is no month in progress.
+  const closed = account.account_status === "closed";
   const [rows, setRows] = useState<StatementRow[] | null>(null);
   const [owing, setOwing] = useState(0);
   const [usage, setUsage] = useState<Usage | null>(null);
@@ -21,7 +23,7 @@ export default function Statements({
     let alive = true;
     Promise.all([
       supabase.rpc("ba_list_statements", { p_account: account.account_id }),
-      supabase.rpc("ba_account_usage", { p_account: account.account_id }),
+      closed ? Promise.resolve({ data: null, error: null }) : supabase.rpc("ba_account_usage", { p_account: account.account_id }),
     ]).then(([l, u]) => {
       if (!alive) return;
       if (l.error || !l.data?.ok) {
@@ -35,7 +37,7 @@ export default function Statements({
     return () => {
       alive = false;
     };
-  }, [supabase, account.account_id]);
+  }, [supabase, account.account_id, closed]);
 
   const live = (rows ?? []).filter((r) => r.status !== "void");
   const lastPaid = live.map((r) => r.last_paid_on).filter(Boolean).sort().pop() ?? null;
@@ -47,10 +49,17 @@ export default function Statements({
       <div className="cp-head">
         <div>
           <h1>Statements</h1>
-          <p>
-            From {account.company_name}, on the 1st of each month, for the rides completed the month before.
-            Each one is emailed to every manager.
-          </p>
+          {closed ? (
+            <p>
+              {account.company_name} closed this account. Its final statement was issued when it closed; pay{" "}
+              {account.company_name} as on your statements.
+            </p>
+          ) : (
+            <p>
+              From {account.company_name}, on the 1st of each month, for the rides completed the month before.
+              Each one is emailed to every manager.
+            </p>
+          )}
         </div>
         <div className="cp-figures">
           <div><span>Owing</span><b>{money(owing)}</b></div>

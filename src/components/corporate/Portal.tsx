@@ -38,7 +38,9 @@ export type View =
   | { kind: "account"; id: string; tab: AccountTab; rider?: string }
   | { kind: "settings" }
   | { kind: "profile" }
-  | { kind: "apps" };
+  | { kind: "apps" }
+  // A closed account's statements (read-only; mgcj-app 20261205070000).
+  | { kind: "closed"; id: string };
 
 type Unplaced = { account_id: string; account_name: string; company_name: string };
 
@@ -149,14 +151,19 @@ export default function Portal({
   // The business shown: the one picked, else the one an entry link's account
   // sits under, else the first with an account, else the first.
   const businesses = data ? orderedBusinesses(data) : [];
-  const linkedAccount = data && view.kind === "account" ? data.accounts.find((a) => a.account_id === view.id) : undefined;
+  const linkedAccount = data && view.kind === "account"
+    ? data.accounts.find((a) => a.account_id === view.id && a.account_status !== "closed")
+    : undefined;
   const business =
     businesses.find((b) => b.id === businessId)
     ?? businesses.find((b) => b.id === linkedAccount?.business_id)
     ?? businesses.find((b) => data?.accounts.some((a) => a.business_id === b.id))
     ?? businesses[0]
     ?? null;
-  const accounts = data && business ? data.accounts.filter((a) => a.business_id === business.id) : [];
+  const ofBusiness = data && business ? data.accounts.filter((a) => a.business_id === business.id) : [];
+  // A closed account has nothing to manage: only its statements, from Home.
+  const accounts = ofBusiness.filter((a) => a.account_status !== "closed");
+  const closedAccounts = ofBusiness.filter((a) => a.account_status === "closed");
   const applications = data && business
     ? data.applications.filter((a) => a.business_id === business.id && (a.status === "pending" || a.status === "declined"))
     : [];
@@ -263,7 +270,12 @@ export default function Portal({
     ? accounts.find((a) => a.account_id === view.id) ?? accounts[0] ?? null
     : null;
   // A business with no account yet, only applications, opens on them.
+  const closedShown = view.kind === "closed" ? closedAccounts.find((a) => a.account_id === view.id) ?? null : null;
+  // The statement email's link with no open account to show it under (a
+  // business whose only account was closed): the statement on its own.
+  const loneStatement = view.kind === "account" && !account && statementId ? statementId : null;
   const shown: View = view.kind === "account" && !account ? { kind: "home" }
+    : view.kind === "closed" && !closedShown ? { kind: "home" }
     : view.kind === "apps" && applications.length === 0 ? { kind: "home" }
     : view.kind === "home" && accounts.length === 0 && applications.length > 0 ? { kind: "apps" }
     : view;
@@ -277,6 +289,11 @@ export default function Portal({
   const openAccount = (id: string, tab: AccountTab) => {
     const a = data.accounts.find((x) => x.account_id === id);
     if (!a) return;
+    if (a.account_status === "closed") {
+      if (a.business_id) setBusinessId(a.business_id);
+      setView({ kind: "closed", id });
+      return;
+    }
     if (a.business_id) setBusinessId(a.business_id);
     setView({ kind: "account", id, tab });
   };
@@ -297,15 +314,36 @@ export default function Portal({
         onSignOut={signOut}
       />
       <div className="cp-content">
-        {shown.kind === "home" ? (
+        {loneStatement ? (
+          <Statement
+            key={loneStatement}
+            supabase={supabase}
+            id={loneStatement}
+            onBack={() => go({ kind: "home" })}
+            onAccount={(id) => openAccount(id, "statements")}
+          />
+        ) : shown.kind === "home" ? (
           <Home
             business={business}
             accounts={accounts}
+            closed={closedAccounts}
             applications={applications}
             summaries={summaries}
             onView={go}
             onStatement={(accountId, id) => { openAccount(accountId, "statements"); setStatementId(id); }}
           />
+        ) : shown.kind === "closed" && closedShown ? (
+          statementId ? (
+            <Statement
+              key={statementId}
+              supabase={supabase}
+              id={statementId}
+              onBack={() => setStatementId(null)}
+              onAccount={(id) => openAccount(id, "statements")}
+            />
+          ) : (
+            <Statements key={closedShown.account_id} supabase={supabase} account={closedShown} onOpen={setStatementId} />
+          )
         ) : shown.kind === "apps" ? (
           <Waiting supabase={supabase} applications={applications} onChanged={reload} />
         ) : shown.kind === "settings" ? (
