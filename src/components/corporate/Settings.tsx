@@ -1,0 +1,286 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Business } from "@/lib/corporate";
+import { moneyWhole } from "@/lib/portalSummary";
+import Managers from "./Managers";
+
+/* The business's settings (mockup "Settings", approved 2026-12-01): its
+   details, its spending limits at each taxi company, its managers.
+
+   ONE NAME (migration 20261201020000): the business's name is the only name;
+   every account it has at every taxi company shows it, on new rides and
+   statements. A taxi company's admin can change it too. Issued statements and
+   booked rides keep the name they were made with. */
+export default function Settings({
+  supabase,
+  business,
+  onBusinessSaved,
+}: {
+  supabase: SupabaseClient;
+  business: Business;
+  onBusinessSaved: () => void;
+}) {
+  return (
+    <main className="cp-main cp-page">
+      <h1 className="cp-page-title">Settings</h1>
+      <BusinessDetails key={business.id} supabase={supabase} business={business} onSaved={onBusinessSaved} />
+      <SpendingLimits key={`l-${business.id}`} supabase={supabase} businessId={business.id} />
+      <Managers key={`m-${business.id}`} supabase={supabase} businessId={business.id} businessName={business.name} />
+    </main>
+  );
+}
+
+const BUSINESS_REASONS: Record<string, string> = {
+  name_taken: "A taxi company you ride with already has another account by that name. Try a different name.",
+  bad_request: "Enter a name of 80 characters at most, an address of 300 at most and a phone of 40 at most.",
+  forbidden: "You're no longer a manager of this business.",
+};
+
+function BusinessDetails({
+  supabase,
+  business,
+  onSaved,
+}: {
+  supabase: SupabaseClient;
+  business: Business;
+  onSaved: () => void;
+}) {
+  const [name, setName] = useState(business.name);
+  const [address, setAddress] = useState(business.billing_address ?? "");
+  const [phone, setPhone] = useState(business.contact_phone ?? "");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const changed =
+    name.trim() !== business.name ||
+    address.trim() !== (business.billing_address ?? "") ||
+    phone.trim() !== (business.contact_phone ?? "");
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setMsg(null);
+    const { data, error } = await supabase.rpc("ba_update_business", {
+      p_business: business.id,
+      p_name: name,
+      p_address: address,
+      p_phone: phone,
+    });
+    setBusy(false);
+    if (error || !data?.ok) {
+      setMsg({ ok: false, text: BUSINESS_REASONS[data?.reason] ?? "We couldn't save that. Try again." });
+      return;
+    }
+    setMsg({ ok: true, text: "Saved." });
+    onSaved();
+  }
+
+  return (
+    <form className="cp-panel" onSubmit={save} aria-labelledby="cp-set-biz">
+      <h2 id="cp-set-biz">Business</h2>
+      <div>
+        <label className="cp-label" htmlFor="cp-set-name">Name</label>
+        <input id="cp-set-name" className="cp-input" style={{ maxWidth: 420 }} maxLength={80} required
+          autoComplete="organization" value={name} onChange={(e) => { setName(e.target.value); setMsg(null); }} />
+      </div>
+      <div>
+        <label className="cp-label" htmlFor="cp-set-addr">Billing address</label>
+        <input id="cp-set-addr" className="cp-input" style={{ maxWidth: 520 }} maxLength={300}
+          autoComplete="street-address" value={address} onChange={(e) => { setAddress(e.target.value); setMsg(null); }} />
+      </div>
+      <div>
+        <label className="cp-label" htmlFor="cp-set-phone">Phone</label>
+        <input id="cp-set-phone" className="cp-input" style={{ maxWidth: 240 }} maxLength={40} type="tel"
+          autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setMsg(null); }} />
+      </div>
+      <div className="cp-hint">
+        A new name shows on future rides and statements at every taxi company. Statements already issued keep the name
+        they were issued with.
+      </div>
+      <div className="cp-row-actions">
+        <button className="cp-btn cp-btn-primary" disabled={busy || !name.trim() || !changed}>
+          {busy ? "Saving…" : "Save"}
+        </button>
+        {msg && <span className={msg.ok ? "cp-muted" : "cp-error-inline"} role="status">{msg.text}</span>}
+      </div>
+    </form>
+  );
+}
+
+type LimitRow = {
+  account_id: string;
+  company_name: string;
+  account_status: string;
+  billing_mode: string | null;
+  company_monthly_limit_cents: number | null;
+  manager_monthly_limit_cents: number | null;
+  manager_ride_limit_cents: number | null;
+};
+
+// "$1,500", "1500.5", "75" -> cents; "" -> null (no limit); anything else -> NaN.
+export function parseDollars(s: string): number | null {
+  const t = s.replace(/[$,\s]/g, "");
+  if (t === "") return null;
+  if (!/^\d+(\.\d{1,2})?$/.test(t)) return NaN;
+  return Math.round(parseFloat(t) * 100);
+}
+const field = (cents: number | null) => (cents == null ? "" : moneyWhole(cents));
+
+const LIMIT_REASONS: Record<string, string> = {
+  bad_limit: "Limits must be more than $0.",
+  forbidden: "You're no longer a manager of this account.",
+};
+
+/* The taxi company sets the monthly ceiling; the business chooses the most one
+   ride can cost and may set a lower monthly limit of its own. One Save for the
+   table; each changed row is saved with BOTH its values (the RPC writes both,
+   and an empty field means no limit). */
+function SpendingLimits({ supabase, businessId }: { supabase: SupabaseClient; businessId: string }) {
+  const [rows, setRows] = useState<LimitRow[] | null>(null);
+  const [draft, setDraft] = useState<Record<string, { monthly: string; ride: string }>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    supabase.rpc("ba_business_limits", { p_business: businessId }).then(({ data, error }) => {
+      if (!alive) return;
+      if (error) { setLoadError(true); setRows([]); return; }
+      const list = (data ?? []) as LimitRow[];
+      setRows(list);
+      setDraft(Object.fromEntries(list.map((r) => [r.account_id, {
+        monthly: field(r.manager_monthly_limit_cents),
+        ride: field(r.manager_ride_limit_cents),
+      }])));
+    });
+    return () => { alive = false; };
+  }, [supabase, businessId]);
+
+  const dirty = (r: LimitRow) => {
+    const d = draft[r.account_id];
+    return !!d && (d.monthly !== field(r.manager_monthly_limit_cents) || d.ride !== field(r.manager_ride_limit_cents));
+  };
+  const anyDirty = (rows ?? []).some(dirty);
+
+  async function save() {
+    if (!rows) return;
+    const errs: Record<string, string> = {};
+    const todo: { r: LimitRow; monthly: number | null; ride: number | null }[] = [];
+    for (const r of rows.filter(dirty)) {
+      const monthly = parseDollars(draft[r.account_id].monthly);
+      const ride = parseDollars(draft[r.account_id].ride);
+      if (Number.isNaN(monthly) || Number.isNaN(ride)) { errs[r.account_id] = "Enter an amount in dollars, like 75 or 1,500."; continue; }
+      if (monthly === 0 || ride === 0) { errs[r.account_id] = LIMIT_REASONS.bad_limit; continue; }
+      if (monthly != null && r.company_monthly_limit_cents != null && monthly > r.company_monthly_limit_cents) {
+        errs[r.account_id] = `${r.company_name} allows up to ${moneyWhole(r.company_monthly_limit_cents)} a month.`;
+        continue;
+      }
+      todo.push({ r, monthly, ride });
+    }
+    setBusy(true);
+    setSaved(false);
+    const done: Record<string, { monthly: number | null; ride: number | null }> = {};
+    for (const { r, monthly, ride } of todo) {
+      const { data, error } = await supabase.rpc("ba_set_manager_limits", {
+        p_account: r.account_id, p_monthly_cents: monthly, p_ride_cents: ride,
+      });
+      if (error || !data?.ok) {
+        errs[r.account_id] = data?.reason === "above_ceiling"
+          ? `${r.company_name} lowered its monthly limit. Reload to see it.`
+          : LIMIT_REASONS[data?.reason] ?? "We couldn't save this row. Try again.";
+      } else {
+        done[r.account_id] = { monthly, ride };
+      }
+    }
+    // Saved rows take their new values in place (tidied, e.g. "1500" -> "$1,500");
+    // a row that failed keeps what was typed, beside its message.
+    setRows((cur) => (cur ?? []).map((r) => done[r.account_id]
+      ? { ...r, manager_monthly_limit_cents: done[r.account_id].monthly, manager_ride_limit_cents: done[r.account_id].ride }
+      : r));
+    setDraft((d) => {
+      const n = { ...d };
+      for (const [id, v] of Object.entries(done)) n[id] = { monthly: field(v.monthly), ride: field(v.ride) };
+      return n;
+    });
+    setBusy(false);
+    setErrors(errs);
+    if (Object.keys(errs).length === 0) setSaved(true);
+  }
+
+  const set = (id: string, key: "monthly" | "ride", value: string) => {
+    setDraft((d) => ({ ...d, [id]: { ...d[id], [key]: value } }));
+    setErrors((e) => { const n = { ...e }; delete n[id]; return n; });
+    setSaved(false);
+  };
+
+  return (
+    <section className="cp-panel" aria-labelledby="cp-set-lim">
+      <div>
+        <h2 id="cp-set-lim">Spending limits</h2>
+        <p className="cp-panel-sub">
+          The taxi company sets the monthly limit. You choose the most one ride can cost, and you can set a lower
+          monthly limit of your own. Totals include the booking fee.
+        </p>
+      </div>
+      {rows === null ? (
+        <div className="cp-muted">Loading…</div>
+      ) : loadError ? (
+        <div className="cp-error-inline">We couldn&apos;t load your limits. Reload the page to try again.</div>
+      ) : rows.length === 0 ? (
+        <div className="cp-muted">No accounts yet. Limits appear here once a taxi company approves your business.</div>
+      ) : (
+        <>
+          <div className="cp-table-wrap">
+            <table className="cp-table cp-limits">
+              <thead>
+                <tr>
+                  <th>Taxi company</th>
+                  <th>Company&apos;s monthly limit</th>
+                  <th>Your monthly limit</th>
+                  <th>Most per ride</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.account_id}>
+                    <td>
+                      <span className="cp-who">{r.company_name}</span>
+                      {errors[r.account_id] && <div className="cp-error-inline" role="alert">{errors[r.account_id]}</div>}
+                    </td>
+                    <td className={r.company_monthly_limit_cents == null ? "cp-muted" : undefined}>
+                      {r.company_monthly_limit_cents == null ? "None set" : moneyWhole(r.company_monthly_limit_cents)}
+                    </td>
+                    <td>
+                      <input className="cp-input cp-limit-input" inputMode="decimal" placeholder="No extra limit"
+                        aria-label={`Your monthly limit at ${r.company_name}`}
+                        aria-invalid={!!errors[r.account_id]}
+                        value={draft[r.account_id]?.monthly ?? ""}
+                        onChange={(e) => set(r.account_id, "monthly", e.target.value)} />
+                    </td>
+                    <td>
+                      <input className="cp-input cp-limit-input cp-limit-ride" inputMode="decimal" placeholder="No limit"
+                        aria-label={`Most per ride at ${r.company_name}`}
+                        aria-invalid={!!errors[r.account_id]}
+                        value={draft[r.account_id]?.ride ?? ""}
+                        onChange={(e) => set(r.account_id, "ride", e.target.value)} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="cp-row-actions">
+            <button type="button" className="cp-btn cp-btn-primary" disabled={busy || !anyDirty} onClick={save}>
+              {busy ? "Saving…" : "Save limits"}
+            </button>
+            {saved && <span className="cp-muted" role="status">Saved.</span>}
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
