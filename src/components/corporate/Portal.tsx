@@ -271,6 +271,9 @@ export default function Portal({
     : null;
   // A business with no account yet, only applications, opens on them.
   const closedShown = view.kind === "closed" ? closedAccounts.find((a) => a.account_id === view.id) ?? null : null;
+  // The statement email's link with no open account to show it under (a
+  // business whose only account was closed): the statement on its own.
+  const loneStatement = view.kind === "account" && !account && statementId ? statementId : null;
   const shown: View = view.kind === "account" && !account ? { kind: "home" }
     : view.kind === "closed" && !closedShown ? { kind: "home" }
     : view.kind === "apps" && applications.length === 0 ? { kind: "home" }
@@ -311,7 +314,15 @@ export default function Portal({
         onSignOut={signOut}
       />
       <div className="cp-content">
-        {shown.kind === "home" ? (
+        {loneStatement ? (
+          <Statement
+            key={loneStatement}
+            supabase={supabase}
+            id={loneStatement}
+            onBack={() => go({ kind: "home" })}
+            onAccount={(id) => openAccount(id, "statements")}
+          />
+        ) : shown.kind === "home" ? (
           <Home
             business={business}
             accounts={accounts}
