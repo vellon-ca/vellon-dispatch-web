@@ -19,6 +19,7 @@ import type { View } from "./Portal";
 export default function Home({
   business,
   accounts,
+  closed = [],
   applications,
   summaries,
   onView,
@@ -26,6 +27,8 @@ export default function Home({
 }: {
   business: Business | null;
   accounts: ManagedAccount[];
+  /** Accounts the taxi company closed: their statements stay readable. */
+  closed?: ManagedAccount[];
   applications: Application[];
   summaries: Record<string, Summary>;
   onView: (v: View) => void;
@@ -168,6 +171,31 @@ export default function Home({
               );
             })}
           </div>
+        </section>
+      )}
+
+      {closed.length > 0 && (
+        <section aria-labelledby="cp-closed" className="cp-sec">
+          <h2 id="cp-closed">Closed accounts</h2>
+          <div className="cp-list">
+            {closed.map((a) => (
+              <div key={a.account_id} className="cp-list-row">
+                <span className="cp-dot" style={{ background: "var(--text-3)" }} aria-hidden="true" />
+                <span className="cp-sb-grow">
+                  <b>{a.company_name}</b> · Closed by {a.company_name}.{" "}
+                  {(a.owing_cents ?? 0) > 0
+                    ? `Balance owing ${money(a.owing_cents ?? 0)}: pay ${a.company_name} as on your statements.`
+                    : "Nothing owing."}
+                </span>
+                <button className="cp-btn cp-btn-sm" onClick={() => onView({ kind: "closed", id: a.account_id })}>
+                  Statements
+                </button>
+              </div>
+            ))}
+          </div>
+          <p className="cp-muted" style={{ margin: 0 }}>
+            A closed account can&apos;t be reopened. To ride with that company on account again, apply through its link.
+          </p>
         </section>
       )}
 
