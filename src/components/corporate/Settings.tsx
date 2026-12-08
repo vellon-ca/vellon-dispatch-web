@@ -27,6 +27,7 @@ export default function Settings({
       <h1 className="cp-page-title">Settings</h1>
       <BusinessDetails key={business.id} supabase={supabase} business={business} onSaved={onBusinessSaved} />
       <SpendingLimits key={`l-${business.id}`} supabase={supabase} businessId={business.id} />
+      <Deliveries key={`d-${business.id}`} supabase={supabase} businessId={business.id} />
       <Managers key={`m-${business.id}`} supabase={supabase} businessId={business.id} businessName={business.name} />
     </main>
   );
@@ -279,6 +280,136 @@ function SpendingLimits({ supabase, businessId }: { supabase: SupabaseClient; bu
             </button>
             {saved && <span className="cp-muted" role="status">Saved.</span>}
           </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+type DeliveryRow = {
+  account_id: string;
+  company_name: string;
+  account_status: string;
+  billing_mode: string | null;
+  deliveries_enabled: boolean;
+  courier_offered: boolean;
+};
+
+/* Courier slice 11b (mockup approved 2026-12-08): one switch per taxi company
+   the business has an account with, on by default. Every account is listed;
+   where the switch can't apply, the row says why. Saves on switch
+   (ba_set_deliveries); deliveries already booked still go ahead. Deliveries
+   are card per ride only for now (book-account-ride / guard_ride_delivery). */
+function Deliveries({ supabase, businessId }: { supabase: SupabaseClient; businessId: string }) {
+  const [rows, setRows] = useState<DeliveryRow[] | null>(null);
+  const [loadError, setLoadError] = useState(false);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    let alive = true;
+    supabase.rpc("ba_business_deliveries", { p_business: businessId }).then(({ data, error }) => {
+      if (!alive) return;
+      if (error) { setLoadError(true); setRows([]); return; }
+      setRows((data ?? []) as DeliveryRow[]);
+    });
+    return () => { alive = false; };
+  }, [supabase, businessId]);
+
+  async function toggle(r: DeliveryRow, on: boolean) {
+    setBusy(r.account_id);
+    setErrors((e) => { const n = { ...e }; delete n[r.account_id]; return n; });
+    const { data, error } = await supabase.rpc("ba_set_deliveries", { p_account: r.account_id, p_enabled: on });
+    setBusy(null);
+    if (error || !data?.ok) {
+      setErrors((e) => ({
+        ...e,
+        [r.account_id]: data?.reason === "forbidden"
+          ? "You're no longer a manager of this account."
+          : "We couldn't save this. Try again.",
+      }));
+      return;
+    }
+    setRows((cur) => (cur ?? []).map((x) => (x.account_id === r.account_id ? { ...x, deliveries_enabled: on } : x)));
+  }
+
+  // Why the switch can't apply to this account, or null when it can.
+  const blocker = (r: DeliveryRow): string | null => {
+    if (!r.courier_offered) return `${r.company_name} doesn't offer deliveries.`;
+    if (r.account_status !== "active") return "This account is paused.";
+    if (r.billing_mode !== "card") {
+      return r.billing_mode == null
+        ? `Billing isn't set up yet at ${r.company_name}.`
+        : `Not with monthly billing yet. Ask ${r.company_name} to bill each trip to your card.`;
+    }
+    return null;
+  };
+
+  return (
+    <section className="cp-panel" aria-labelledby="cp-set-del">
+      <div>
+        <h2 id="cp-set-del">Deliveries</h2>
+        <p className="cp-panel-sub">
+          Your people can send packages from the taxi app and bill them to your business, where the taxi company
+          offers courier. A delivery is charged to the card on file, like a ride, and counts toward your spending
+          limits. A package that can&apos;t be delivered comes back, and the return is billed too.
+        </p>
+      </div>
+      {rows === null ? (
+        <div className="cp-muted">Loading…</div>
+      ) : loadError ? (
+        <div className="cp-error-inline">We couldn&apos;t load this. Reload the page to try again.</div>
+      ) : rows.length === 0 ? (
+        <div className="cp-muted">No accounts yet. This appears once a taxi company approves your business.</div>
+      ) : (
+        <>
+          <div className="cp-table-wrap">
+            <table className="cp-table cp-limits">
+              <thead>
+                <tr>
+                  <th>Taxi company</th>
+                  <th>Deliveries</th>
+                  <th aria-label="Notes"></th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => {
+                  const why = blocker(r);
+                  return (
+                    <tr key={r.account_id}>
+                      <td><span className="cp-who">{r.company_name}</span></td>
+                      <td>
+                        {!r.courier_offered ? (
+                          <span className="cp-muted">—</span>
+                        ) : (
+                          <label style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+                            <input
+                              type="checkbox"
+                              role="switch"
+                              checked={r.deliveries_enabled}
+                              disabled={!!why || busy === r.account_id}
+                              aria-label={`Deliveries at ${r.company_name}`}
+                              onChange={(e) => toggle(r, e.target.checked)}
+                            />
+                            <span className={why ? "cp-muted" : undefined}>{r.deliveries_enabled ? "On" : "Off"}</span>
+                          </label>
+                        )}
+                      </td>
+                      <td>
+                        <span className="cp-muted">
+                          {why ?? (r.deliveries_enabled
+                            ? "Anyone on the account can send a package."
+                            : "Nobody on the account can bill a delivery to it.")}
+                        </span>
+                        {errors[r.account_id] && <div className="cp-error-inline" role="alert">{errors[r.account_id]}</div>}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <span className="cp-muted">Changes save when you switch. Deliveries already booked still go ahead.</span>
         </>
       )}
     </section>

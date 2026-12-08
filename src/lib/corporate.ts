@@ -375,7 +375,37 @@ export type AccountRide = {
   id: string; ride_ref: string | null; pickup_at: string; rider: string | null; team: string | null;
   from: string | null; to: string | null; state: "booked" | "in_progress" | "done" | "cancelled";
   total_cents: number | null;
+  // Courier slice 11b (ba_account_ride_json, 20261208110000). Absent before it.
+  service_type?: "ride" | "delivery";
+  delivery_speed?: "standard" | "priority" | null;
+  /** The recipient's first name and initial ("Sam R."); never the phone. */
+  recipient?: string | null;
+  failure_reason?: string | null;
+  return_ref?: string | null;
+  return_of_ref?: string | null;
+  /** Cancelled and charged a cancellation fee (its total is the fee). */
+  cancel_fee?: boolean;
 };
+
+const FAILURE: Record<string, string> = {
+  recipient_absent: "nobody there",
+  recipient_refused: "refused",
+  address_unreachable: "address unreachable",
+  sent_back: "sent back",
+};
+
+/** The line under a delivery's route, or null for a ride. */
+export function deliveryNote(r: AccountRide): string | null {
+  if (r.service_type !== "delivery") return null;
+  if (r.return_of_ref) return `Delivery return of ${r.return_of_ref}`;
+  if (r.failure_reason) {
+    const why = FAILURE[r.failure_reason] ?? "not delivered";
+    return `Delivery · not delivered (${why})${r.return_ref ? `, came back as ${r.return_ref}` : ""}`;
+  }
+  if (r.cancel_fee) return "Delivery · cancelled after the driver set off · fee";
+  return ["Delivery", r.delivery_speed === "priority" ? "Priority" : null, r.recipient ? `to ${r.recipient}` : null]
+    .filter(Boolean).join(" · ");
+}
 
 export type AccountRides = {
   ok: true; time_zone: string; today: string; from: string; to: string; first_date: string | null;
@@ -390,12 +420,13 @@ export const RIDE_STATE: Record<AccountRide["state"], { label: string; color: st
 };
 
 export function ridesCsv(rides: AccountRide[], timeZone: string): string {
-  const head = "Ride,Pickup,Rider,Team,From,To,Status,Total";
+  const head = "Ride,Pickup,Rider,Team,From,To,Status,Total,Delivery";
   const rows = rides.map((r) =>
     [
       r.ride_ref, zonedDate(r.pickup_at, timeZone, { dateStyle: "medium", timeStyle: "short" }),
       r.rider ?? "Former member", r.team ?? "", r.from, r.to, RIDE_STATE[r.state].label,
       r.total_cents == null ? "" : (r.total_cents / 100).toFixed(2),
+      deliveryNote(r) ?? "",
     ].map(cell).join(","),
   );
   return "\uFEFF" + [head, ...rows].join("\r\n");
