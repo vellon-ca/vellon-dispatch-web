@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import {
   corporateClient,
@@ -72,19 +72,18 @@ export default function Portal({
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [version, setVersion] = useState(0);
   const [loadError, setLoadError] = useState<string | null>(null);
-  // The decline email's link, /?account=<id>&tab=card (read once).
-  const [cardLink] = useState(readCardLink);
+  // Where the portal is lives in the URL's query (readUrl / urlFor), so a
+  // reload reopens the same page and Back/Forward move between pages. The
+  // decline email's /?account=<id>&tab=card and the statement email's
+  // /statements/<id> are such URLs too.
+  const [initial] = useState(() => readUrl(initialStatement));
   // An entry link's account id may be "" (statement link: the account is
   // learnt from the statement) or one this person does not manage; both fall
   // back to the business's first account below.
-  const [view, setView] = useState<View>(
-    initialStatement ? { kind: "account", id: "", tab: "statements" }
-    : cardLink ? { kind: "account", id: cardLink.account ?? "", tab: cardLink.card ? "billing" : "rides" }
-    : { kind: "home" },
-  );
-  const [businessId, setBusinessId] = useState<string | null>(null);
-  const [statementId, setStatementId] = useState<string | null>(initialStatement);
-  const [showSignIn, setShowSignIn] = useState(!!initialStatement || !!cardLink);
+  const [view, setView] = useState<View>(initial.view);
+  const [businessId, setBusinessId] = useState<string | null>(initial.business);
+  const [statementId, setStatementId] = useState<string | null>(initial.statement);
+  const [showSignIn, setShowSignIn] = useState(!!initialStatement || initial.linked);
   // undefined: still reading; null: no such company (a plain "not found").
   const [company, setCompany] = useState<CompanyPage | null | undefined>(applySlug ? undefined : null);
   const [applying, setApplying] = useState(!!applySlug);
@@ -92,11 +91,19 @@ export default function Portal({
   // session switch reloads everything.
   const [emailChanged, setEmailChanged] = useState<EmailChanged | null>(null);
 
-  // Once read, the link's query string goes; the path stays (on a Preview the
-  // portal is /corporate).
+  // Back / Forward: the URL says where to be.
+  const fromHistory = useRef(false);
   useEffect(() => {
-    if (cardLink) window.history.replaceState(null, "", window.location.pathname);
-  }, [cardLink]);
+    const onPop = () => {
+      const u = readUrl(null);
+      fromHistory.current = true;
+      setView(u.view);
+      setBusinessId(u.business);
+      setStatementId(u.statement);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   useEffect(() => {
     if (!supabase) return;
@@ -168,6 +175,34 @@ export default function Portal({
     ? data.applications.filter((a) => a.business_id === business.id && (a.status === "pending" || a.status === "declined"))
     : [];
   const { summaries, refresh: refreshSummaries } = useSummaries(supabase, accounts.map((a) => a.account_id), version);
+
+  // The page as it will be shown once loaded (the same fallbacks as `shown`
+  // below), written to the URL: a new entry for a move, a replacement for a
+  // fallback, the first write or Back/Forward. Not while applying (that flow
+  // owns its own path) or before the accounts are known.
+  const urlView: View | null = !data ? null
+    : view.kind === "account"
+      ? (() => {
+          const a = accounts.find((x) => x.account_id === view.id) ?? accounts[0];
+          return a ? { ...view, id: a.account_id } : { kind: "home" as const };
+        })()
+    : view.kind === "closed" && !closedAccounts.some((a) => a.account_id === view.id) ? { kind: "home" }
+    : view.kind === "apps" && applications.length === 0 ? { kind: "home" }
+    : view;
+  const wantedUrl = session && urlView && !(applySlug && applying)
+    ? urlFor(urlView, businesses.length > 1 ? business?.id ?? null : null, statementId)
+    : null;
+  const wroteOnce = useRef(false);
+  useEffect(() => {
+    if (!wantedUrl) return;
+    const now = window.location.pathname + window.location.search;
+    const replace = !wroteOnce.current || fromHistory.current;
+    wroteOnce.current = true;
+    fromHistory.current = false;
+    if (wantedUrl === now) return;
+    if (replace) window.history.replaceState(null, "", wantedUrl);
+    else window.history.pushState(null, "", wantedUrl);
+  }, [wantedUrl]);
 
   // Leave the company link for the portal itself once applying is over: drop
   // the slug from the path rather than going to "/", which on a Preview (where
@@ -516,16 +551,70 @@ function orderedBusinesses(d: Loaded): Business[] {
   return list.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-// /?account=<id>&tab=card, from the decline email. An account this person
-// does not manage simply falls back to their first. Null on the server and
-// with no such query.
-function readCardLink(): { account: string | null; card: boolean } | null {
-  if (typeof window === "undefined") return null;
+const UUID = /^[0-9a-f-]{36}$/i;
+const TABS: AccountTab[] = ["rides", "people", "statements", "invite", "billing"];
+
+/* The page a URL names:
+     ?account=<id>&tab=<tab>[&rider=<name>] an account (tab=card: the decline
+                                            email's old name for billing)
+     ?closed=<id>                           a closed account's statements
+     ?view=settings|profile|apps            the other pages
+     &business=<id>                         which business, when there are several
+     &statement=<id>                        a statement open
+   and the statement email's /statements/<id>. An account this person does not
+   manage falls back to their first (see `shown`). `linked`: an email link,
+   which opens on sign-in rather than the portal's info page. */
+function readUrl(initialStatement: string | null): {
+  view: View; business: string | null; statement: string | null; linked: boolean;
+} {
+  const home = { view: { kind: "home" } as View, business: null, statement: initialStatement, linked: false };
+  if (typeof window === "undefined") return home;
   const q = new URLSearchParams(window.location.search);
+  const id = (k: string) => { const v = q.get(k); return v && UUID.test(v) ? v : null; };
+  const business = id("business");
+  const statement = initialStatement ?? id("statement");
   const account = q.get("account");
-  const card = q.get("tab") === "card";
-  if (!account && !card) return null;
-  return { account: account && /^[0-9a-f-]{36}$/i.test(account) ? account : null, card };
+  const tabParam = q.get("tab");
+  const tab: AccountTab = tabParam === "card" ? "billing"
+    : TABS.includes(tabParam as AccountTab) ? (tabParam as AccountTab) : statement ? "statements" : "rides";
+  const closed = id("closed");
+  const page = q.get("view");
+  let view: View;
+  if (account != null || tabParam === "card") {
+    // The People page's "View rides": the member's name, put in the search box.
+    const rider = (q.get("rider") ?? "").trim().slice(0, 120) || null;
+    view = { kind: "account", id: account && UUID.test(account) ? account : "", tab, ...(rider ? { rider } : {}) };
+  } else if (closed) {
+    view = { kind: "closed", id: closed };
+  } else if (page === "settings" || page === "profile" || page === "apps") {
+    view = { kind: page };
+  } else if (statement) {
+    view = { kind: "account", id: "", tab: "statements" };
+  } else {
+    view = { kind: "home" };
+  }
+  return { view, business, statement, linked: account != null || tabParam === "card" };
+}
+
+/* The URL for a page: the portal's own path (on a Preview it is /corporate;
+   the statement email's /statements/<id> folds into ?statement=) and the
+   query readUrl reads. */
+function urlFor(v: View, business: string | null, statement: string | null): string {
+  const q = new URLSearchParams();
+  if (v.kind === "account") {
+    q.set("account", v.id);
+    q.set("tab", v.tab);
+    if (v.rider) q.set("rider", v.rider);
+  } else if (v.kind === "closed") {
+    q.set("closed", v.id);
+  } else if (v.kind !== "home") {
+    q.set("view", v.kind);
+  }
+  if (business) q.set("business", business);
+  if (statement) q.set("statement", statement);
+  const path = window.location.pathname.replace(/\/statements\/[^/]+\/?$/, "") || "/";
+  const qs = q.toString();
+  return qs ? `${path}?${qs}` : path;
 }
 
 function NotFound() {
