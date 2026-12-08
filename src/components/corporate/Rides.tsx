@@ -6,6 +6,7 @@ import {
   money,
   monthName,
   RIDE_STATE,
+  deliveryNote,
   ridesCsv,
   zonedDate,
   type AccountRide,
@@ -164,7 +165,8 @@ export default function Rides({
   const monthTotals = useMemo(() => {
     const t: Record<string, { n: number; cents: number }> = {};
     for (const r of filtered) {
-      if (r.state !== "done") continue;
+      // A delivery cancelled with a fee was charged (courier slice 11).
+      if (r.state !== "done" && !r.cancel_fee) continue;
       const m = zonedDate(r.pickup_at, tz, { year: "numeric", month: "2-digit" }).slice(0, 7) + "-01";
       t[m] = { n: (t[m]?.n ?? 0) + 1, cents: (t[m]?.cents ?? 0) + (r.total_cents ?? 0) };
     }
@@ -343,6 +345,7 @@ export default function Rides({
                         <td>{r.team ?? "—"}</td>
                         <td className="cp-route">
                           {r.state === "cancelled" ? "Cancelled" : `${r.from ?? "—"} → ${r.to ?? "—"}`}
+                          {deliveryNote(r) && <div className="cp-sub">{deliveryNote(r)}</div>}
                         </td>
                         {tab === "upcoming" && (
                           <td>
@@ -369,7 +372,7 @@ export default function Rides({
         </button>
       )}
       <div className="cp-foot">
-        Totals include the booking fee. Cancelled rides aren&apos;t billed.{tab === "upcoming" ? " Upcoming totals are estimates." : ""}
+        Totals include the booking fee. Cancelled rides aren&apos;t billed, except a delivery cancelled after the driver set off.{tab === "upcoming" ? " Upcoming totals are estimates." : ""}
       </div>
     </main>
   );
