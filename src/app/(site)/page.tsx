@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const FACTS = [
   { term: "Built for", detail: "Taxi fleets, 3 cars to 300" },
   { term: "One system", detail: "Board, passenger app, driver app" },
-  { term: "What it costs", detail: "A share of fares, the same on cash and card" },
+  { term: "What it costs", detail: "Free for taxi companies" },
 ];
 
 const APPS = [
@@ -167,9 +167,9 @@ export default function HomePage() {
               <path d="M12 2v20M2 12h20" />
             </svg>
             <div className="mt-10">
-              <h3 className="text-[1.375rem] font-semibold">Nothing per vehicle</h3>
+              <h3 className="text-[1.375rem] font-semibold">Free for your company</h3>
               <p className="mt-2 leading-relaxed text-[#dce4ff]">
-                Add a car in summer, take it off in winter. The cost moves with the work.
+                No subscription, no share of your fares, nothing per car or per seat.
               </p>
             </div>
           </StaggerItem>

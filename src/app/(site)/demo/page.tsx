@@ -19,7 +19,7 @@ export default function DemoPage() {
           to you within one business day to set a time.
         </p>
         <ul className="mt-8 flex flex-col gap-3 text-[0.9375rem] text-fg-2">
-          {["The board on your own streets", "The passenger and driver apps", "How pricing would work for you"].map((t) => (
+          {["The board on your own streets", "The passenger and driver apps", "Why it costs your company nothing"].map((t) => (
             <li key={t} className="flex items-center gap-3">
               <span aria-hidden="true" className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-surface text-[var(--accent)]">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
