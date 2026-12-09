@@ -38,7 +38,7 @@ const FAQ = [
   },
   {
     q: "What does it cost?",
-    a: "A share of each fare, the same on cash and card. There is nothing per vehicle or per seat. Card fares have Vellon's share taken at the ride; cash fares are invoiced monthly. Get in touch for your rate.",
+    a: "Nothing for your company. There is no subscription, no share of your fares and nothing per vehicle or per seat.",
   },
   {
     q: "How do scheduled rides work?",
