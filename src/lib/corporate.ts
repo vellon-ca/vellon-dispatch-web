@@ -45,6 +45,8 @@ export type ManagedAccount = {
   /** Set on a closed account only. */
   closed_at: string | null;
   owing_cents: number | null;
+  /** The taxi company's, from ba_account_currencies (merged in by Portal). */
+  currency: string;
 };
 
 /** ba_card_view: the account's card and what the Card page leads with. */
@@ -330,8 +332,12 @@ export function cardMark(l: StatementLine): string | null {
   return l.kind === "card" ? (l.card_last4 ? `Card ••${l.card_last4}` : "Card") : null;
 }
 
-export function money(cents: number): string {
-  return new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(Number(cents) / 100);
+export function money(cents: number, currency: string): string {
+  return new Intl.NumberFormat("en-CA", {
+    style: "currency", currency,
+    // The taxi company's own money: "$5.00", not the "US$5.00" en-CA writes.
+    ...(currency === "CAD" ? null : { currencyDisplay: "narrowSymbol" as const }),
+  }).format(Number(cents) / 100);
 }
 
 export function zonedDate(iso: string, timeZone: string, opts: Intl.DateTimeFormatOptions): string {

@@ -124,7 +124,8 @@ export default function Portal({
       supabase.rpc("ba_unplaced_accounts"),
       supabase.rpc("ba_my_businesses"),
       supabase.rpc("ba_my_applications"),
-    ]).then(([acc, nm, un, biz, apps]) => {
+      supabase.rpc("ba_account_currencies"),
+    ]).then(([acc, nm, un, biz, apps, cur]) => {
       if (!alive) return;
       if (acc.error || un.error || biz.error || apps.error) {
         setLoadError("We couldn't load your accounts. Refresh to try again.");
@@ -133,7 +134,12 @@ export default function Portal({
       setLoadError(null);
       setLoaded({
         userId,
-        accounts: (acc.data ?? []) as ManagedAccount[],
+        // Unreadable: CAD, the only currency a company can have today.
+        accounts: ((acc.data ?? []) as ManagedAccount[]).map((a) => ({
+          ...a,
+          currency: ((cur.data ?? []) as { account_id: string; currency: string }[])
+            .find((c) => c.account_id === a.account_id)?.currency ?? "CAD",
+        })),
         // Unreadable: carry on without asking, rather than block the portal.
         name: nm.error ? "" : ((nm.data as string | null) ?? null),
         unplaced: (un.data ?? []) as Unplaced[],
@@ -146,6 +152,8 @@ export default function Portal({
     };
   }, [supabase, userId, version]);
   const data = loaded && loaded.userId === userId ? loaded : null;
+  const currencyOf = (accountId: string) =>
+    data?.accounts.find((a) => a.account_id === accountId)?.currency ?? "CAD";
   const reload = () => setVersion((v) => v + 1);
 
   // The business shown: the one picked, else the one an entry link's account
@@ -319,6 +327,7 @@ export default function Portal({
             key={loneStatement}
             supabase={supabase}
             id={loneStatement}
+            currencyOf={currencyOf}
             onBack={() => go({ kind: "home" })}
             onAccount={(id) => openAccount(id, "statements")}
           />
@@ -338,6 +347,7 @@ export default function Portal({
               key={statementId}
               supabase={supabase}
               id={statementId}
+              currencyOf={currencyOf}
               onBack={() => setStatementId(null)}
               onAccount={(id) => openAccount(id, "statements")}
             />
@@ -348,7 +358,7 @@ export default function Portal({
           <Waiting supabase={supabase} applications={applications} onChanged={reload} />
         ) : shown.kind === "settings" ? (
           business ? (
-            <Settings key={business.id} supabase={supabase} business={business} onBusinessSaved={reload} />
+            <Settings key={business.id} supabase={supabase} business={business} onBusinessSaved={reload} currencyOf={currencyOf} />
           ) : null
         ) : shown.kind === "profile" ? (
           <Profile
@@ -410,6 +420,7 @@ export default function Portal({
                   key={statementId}
                   supabase={supabase}
                   id={statementId}
+                  currencyOf={currencyOf}
                   onBack={() => setStatementId(null)}
                   onAccount={(id) => openAccount(id, "statements")}
                 />
@@ -461,7 +472,7 @@ function AccountView({
         <div className="cp-acct-sub">
           {[
             billingLabel(mode),
-            limit != null ? `${moneyWhole(limit)} a month limit` : summary?.usage ? "No monthly limit" : null,
+            limit != null ? `${moneyWhole(limit, account.currency)} a month limit` : summary?.usage ? "No monthly limit" : null,
             account.account_status === "suspended" ? "Suspended by the taxi company" : null,
           ].filter(Boolean).join(" · ")}
         </div>

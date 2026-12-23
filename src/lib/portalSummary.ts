@@ -129,9 +129,11 @@ export function billingLabel(mode: CardView["billing_mode"] | undefined): string
     : null;
 }
 
-export function moneyWhole(cents: number): string {
+export function moneyWhole(cents: number, currency: string): string {
   const digits = cents % 100 === 0 ? 0 : 2;
   return new Intl.NumberFormat("en-CA", {
-    style: "currency", currency: "CAD", minimumFractionDigits: digits, maximumFractionDigits: digits,
+    style: "currency", currency,
+    ...(currency === "CAD" ? null : { currencyDisplay: "narrowSymbol" as const }),
+    minimumFractionDigits: digits, maximumFractionDigits: digits,
   }).format(cents / 100);
 }

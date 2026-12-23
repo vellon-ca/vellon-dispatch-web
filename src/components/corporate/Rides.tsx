@@ -293,7 +293,7 @@ export default function Rides({
       {data && tab === "past" && (
         <div className="cp-rides-figs">
           <div><span>Rides</span><b>{done.length}</b></div>
-          <div><span>Billed</span><b>{money(billed)}</b></div>
+          <div><span>Billed</span><b>{money(billed, account.currency)}</b></div>
           <div><span>Cancelled</span><b>{cancelled}</b></div>
           <div><span>Period</span><b>{period(data.from, data.to)}</b></div>
         </div>
@@ -329,7 +329,7 @@ export default function Rides({
                     <tr className="cp-month-row">
                       <td colSpan={tab === "upcoming" ? 7 : 6}>
                         {monthName(g.month)}
-                        {tab === "past" && ` · ${t?.n ?? 0} ${t?.n === 1 ? "ride" : "rides"} · ${money(t?.cents ?? 0)}`}
+                        {tab === "past" && ` · ${t?.n ?? 0} ${t?.n === 1 ? "ride" : "rides"} · ${money(t?.cents ?? 0, account.currency)}`}
                         {st && (
                           <>
                             {" · "}
@@ -355,7 +355,7 @@ export default function Rides({
                             </span>
                           </td>
                         )}
-                        <td className="cp-num">{r.total_cents == null ? "—" : money(r.total_cents)}</td>
+                        <td className="cp-num">{r.total_cents == null ? "—" : money(r.total_cents, account.currency)}</td>
                         <td className="cp-muted cp-nowrap cp-tabular">{r.ride_ref ?? ""}</td>
                       </tr>
                     ))}

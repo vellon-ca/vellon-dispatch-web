@@ -62,7 +62,7 @@ export default function Statements({
           )}
         </div>
         <div className="cp-figures">
-          <div><span>Owing</span><b>{money(owing)}</b></div>
+          <div><span>Owing</span><b>{money(owing, account.currency)}</b></div>
           {lastPaid && <div><span>Last payment</span><b className="cp-figure-sm">{zonedDate(lastPaid, "UTC", { month: "short", day: "numeric" })}</b></div>}
         </div>
       </div>
@@ -77,14 +77,14 @@ export default function Statements({
           </div>
           <div className="cp-running">
             <span className="cp-muted" style={{ fontSize: 12 }}>Booked so far</span>
-            <b>{money(usage.used_cents)}</b>
+            <b>{money(usage.used_cents, account.currency)}</b>
             {pct != null && (
               <div className="cp-meter" role="img" aria-label={`${Math.round(pct)}% of the monthly limit`}>
                 <div style={{ width: `${pct}%` }} />
               </div>
             )}
             <span className="cp-hint">
-              {usage.monthly_limit_cents ? `Limit ${money(usage.monthly_limit_cents)} per month. ` : ""}
+              {usage.monthly_limit_cents ? `Limit ${money(usage.monthly_limit_cents, account.currency)} per month. ` : ""}
               Rides can still change or be cancelled until they are done.
             </span>
           </div>
@@ -117,8 +117,8 @@ export default function Statements({
                     <td>{monthName(r.month)}</td>
                     <td className="cp-muted">{zonedDate(r.issued_at, r.time_zone, { month: "short", day: "numeric" })}</td>
                     <td className="cp-num">{r.ride_count}</td>
-                    <td className="cp-num cp-who">{money(r.total_cents)}</td>
-                    <td className="cp-num cp-muted">{r.status === "void" ? "—" : money(r.paid_cents)}</td>
+                    <td className="cp-num cp-who">{money(r.total_cents, account.currency)}</td>
+                    <td className="cp-num cp-muted">{r.status === "void" ? "—" : money(r.paid_cents, account.currency)}</td>
                     <td>
                       <span className="cp-status">
                         <span className="cp-dot" style={{ background: chargeStatus(r)?.color ?? STATEMENT_STATUS[r.status].color }} />

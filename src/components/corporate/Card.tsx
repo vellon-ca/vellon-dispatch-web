@@ -297,7 +297,7 @@ export default function Card({
                       <tr key={c.id}>
                         <td className="cp-who">{c.number}</td>
                         <td className="cp-muted">{monthName(c.month)}</td>
-                        <td className="cp-num">{money(c.amount_cents)}</td>
+                        <td className="cp-num">{money(c.amount_cents, account.currency)}</td>
                         <td className={c.state === "declined" ? "cp-nowrap" : "cp-muted cp-nowrap"}>
                           {c.state === "declined" && <span className="cp-dot" style={{ background: "var(--red)", marginRight: 6 }} />}
                           {c.state === "declined" ? "Declined" : `Charge on ${day(c.due_at)}`}
@@ -330,7 +330,7 @@ export default function Card({
                       <tr key={r.id}>
                         <td className="cp-who">{r.rider ?? "A rider"}</td>
                         <td className="cp-muted cp-nowrap">{dayTime(r.pickup_at)}</td>
-                        <td className="cp-num">{money(r.total_cents)}</td>
+                        <td className="cp-num">{money(r.total_cents, account.currency)}</td>
                         <td className={bad ? "cp-nowrap" : "cp-muted cp-nowrap"}>
                           {bad && <span className="cp-dot" style={{ background: "var(--red)", marginRight: 6 }} />}
                           {r.state === "card_declined" ? "Declined"
