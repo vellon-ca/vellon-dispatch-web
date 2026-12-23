@@ -263,7 +263,7 @@ export default function Card({
               ) : !view.stripe_account || view.cards_active === false ? (
                 <div className="cp-hint">{company}{" "}can&apos;t take cards right now. Ask them.</div>
               ) : (
-                <CardElements stripeAccount={view.stripe_account}>
+                <CardElements stripeAccount={view.stripe_account} currency={account.currency}>
                   <CardForm
                     supabase={supabase}
                     accountId={account.account_id}
@@ -360,7 +360,7 @@ function subscribeDark(on: () => void) {
   return () => m.removeEventListener("change", on);
 }
 
-function CardElements({ stripeAccount, children }: { stripeAccount: string; children: React.ReactNode }) {
+function CardElements({ stripeAccount, currency, children }: { stripeAccount: string; currency: string; children: React.ReactNode }) {
   const stripe = useMemo(() => stripeFor(stripeAccount), [stripeAccount]);
   // The page follows the system's light/dark, so the form does too.
   const dark = useSyncExternalStore(subscribeDark, () => darkQuery().matches, () => false);
@@ -372,7 +372,7 @@ function CardElements({ stripeAccount, children }: { stripeAccount: string; chil
     <Elements
       key={dark ? "dark" : "light"}
       stripe={stripe}
-      options={{ mode: "setup", currency: "cad", allowedPaymentMethodTypes: ["card"], appearance }}
+      options={{ mode: "setup", currency: currency.toLowerCase(), allowedPaymentMethodTypes: ["card"], appearance }}
     >
       {children}
     </Elements>
