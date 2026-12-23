@@ -73,7 +73,7 @@ export default function Home({
         key: st.id, dot: st.charge_state === "declined" ? "var(--red)" : "var(--text)", company: a.company_name,
         text: st.charge_state === "declined"
           ? `${monthName(st.month)} statement: the charge to your card was declined.`
-          : `${monthName(st.month)} statement: ${money(due)} to pay.`,
+          : `${monthName(st.month)} statement: ${money(due, a.currency)} to pay.`,
         action: "View statement", go: () => onStatement(a.account_id, st.id),
       });
     }
@@ -141,8 +141,8 @@ export default function Home({
                     <span className="cp-muted">{billingLabel(u?.billing_mode ?? s?.card?.billing_mode)}</span>
                   </span>
                   <span className="cp-month-fig">
-                    <b>{u ? money(u.used_cents) : "…"}</b>
-                    <span className="cp-muted">{u?.monthly_limit_cents ? `of ${moneyWhole(u.monthly_limit_cents)} limit` : u ? "no limit set" : ""}</span>
+                    <b>{u ? money(u.used_cents, a.currency) : "…"}</b>
+                    <span className="cp-muted">{u?.monthly_limit_cents ? `of ${moneyWhole(u.monthly_limit_cents, a.currency)} limit` : u ? "no limit set" : ""}</span>
                   </span>
                   {pct != null && (
                     <span className="cp-meter" aria-hidden="true"><span style={{ width: `${pct}%` }} /></span>
@@ -184,7 +184,7 @@ export default function Home({
                 <span className="cp-sb-grow">
                   <b>{a.company_name}</b> · Closed by {a.company_name}.{" "}
                   {(a.owing_cents ?? 0) > 0
-                    ? `Balance owing ${money(a.owing_cents ?? 0)}: pay ${a.company_name} as on your statements.`
+                    ? `Balance owing ${money(a.owing_cents ?? 0, a.currency)}: pay ${a.company_name} as on your statements.`
                     : "Nothing owing."}
                 </span>
                 <button className="cp-btn cp-btn-sm" onClick={() => onView({ kind: "closed", id: a.account_id })}>

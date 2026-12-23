@@ -12,10 +12,11 @@ import {
    also attaches one. Everything comes off the frozen statement, so this page
    always matches what was emailed. */
 export default function Statement({
-  supabase, id, onBack, onAccount,
+  supabase, id, currencyOf, onBack, onAccount,
 }: {
   supabase: SupabaseClient;
   id: string;
+  currencyOf: (accountId: string) => string;
   onBack: () => void;
   /** The statement's account, so the shell can switch to it after a deep link. */
   onAccount: (accountId: string) => void;
@@ -75,6 +76,7 @@ export default function Statement({
   if (!d) return <main className="cp-main cp-narrow"><div className="cp-empty">Loading…</div></main>;
 
   const s = d.statement;
+  const currency = currencyOf(s.account_id);
   const tz = s.time_zone;
   const rates = [...new Set(d.lines.map((l) => l.tax_rate_percent).filter((r) => r != null).map(Number))].sort();
   const taxed = !!s.hst_number && rates.length > 0;
@@ -125,10 +127,10 @@ export default function Statement({
           <div><div className="cp-doc-k">Account</div><b>{s.account_name}</b></div>
           <div><div className="cp-doc-k">Issued</div><b>{zonedDate(s.issued_at, tz, { dateStyle: "long" })}</b></div>
           <div>
-            <div className="cp-doc-k">Total</div><b>{money(s.total_cents)}</b>
+            <div className="cp-doc-k">Total</div><b>{money(s.total_cents, currency)}</b>
             <div className="cp-hint">{s.ride_count} {s.ride_count === 1 ? "ride" : "rides"} · booking fees included</div>
             {cardPaid > 0 && (
-              <div className="cp-hint" style={{ fontWeight: 600, color: "var(--text)" }}>{toPay === 0 ? "All paid by card · nothing to pay" : `${money(cardPaid)} paid by card · ${money(toPay)} to pay`}</div>
+              <div className="cp-hint" style={{ fontWeight: 600, color: "var(--text)" }}>{toPay === 0 ? "All paid by card · nothing to pay" : `${money(cardPaid, currency)} paid by card · ${money(toPay, currency)} to pay`}</div>
             )}
             {chargeLine(s) && (
               <div className="cp-hint" style={{ fontWeight: 600, color: chargeStatus(s)?.label === "Charge declined" ? "var(--red)" : "var(--text)" }}>{chargeLine(s)}</div>
@@ -140,7 +142,7 @@ export default function Statement({
             <b className="cp-status" style={{ fontSize: 15 }}>
               <span className="cp-dot" style={{ background: chargeStatus(s)?.color ?? STATEMENT_STATUS[s.status].color }} />
               {chargeStatus(s)?.label === "Charge declined" ? "Charge declined"
-                : s.status === "owing" || s.status === "part_paid" ? `Owing ${money(owing)}` : statementStatusLabel(s)}
+                : s.status === "owing" || s.status === "part_paid" ? `Owing ${money(owing, currency)}` : statementStatusLabel(s)}
             </b>
           </div>
         </div>
@@ -154,26 +156,26 @@ export default function Statement({
               {groups.map(([name, ls]) => (
                 <tr key={name}>
                   <td>{name}</td><td className="cp-num">{ls.length}</td>
-                  <td className="cp-num">{money(sum(ls, "fare_cents"))}</td>
-                  <td className="cp-num">{money(sum(ls, "booking_fee_cents"))}</td>
-                  <td className="cp-num">{money(sum(ls, "total_cents"))}</td>
+                  <td className="cp-num">{money(sum(ls, "fare_cents"), currency)}</td>
+                  <td className="cp-num">{money(sum(ls, "booking_fee_cents"), currency)}</td>
+                  <td className="cp-num">{money(sum(ls, "total_cents"), currency)}</td>
                 </tr>
               ))}
               <tr className="cp-total">
                 <td>Total</td><td className="cp-num">{s.ride_count}</td>
-                <td className="cp-num">{money(s.fares_cents)}</td>
-                <td className="cp-num">{money(s.booking_fees_cents)}</td>
-                <td className="cp-num">{money(s.total_cents)}</td>
+                <td className="cp-num">{money(s.fares_cents, currency)}</td>
+                <td className="cp-num">{money(s.booking_fees_cents, currency)}</td>
+                <td className="cp-num">{money(s.total_cents, currency)}</td>
               </tr>
               {cardPaid > 0 && (
                 <>
                   <tr>
                     <td colSpan={4}>Paid by card</td>
-                    <td className="cp-num">{money(-cardPaid)}</td>
+                    <td className="cp-num">{money(-cardPaid, currency)}</td>
                   </tr>
                   <tr className="cp-total">
                     <td colSpan={4}>To pay</td>
-                    <td className="cp-num">{money(toPay)}</td>
+                    <td className="cp-num">{money(toPay, currency)}</td>
                   </tr>
                 </>
               )}
@@ -199,11 +201,11 @@ export default function Statement({
                       <td>{l.rider_name}</td>
                       <td className="cp-muted">{l.pickup_address}</td>
                       <td className="cp-muted">{l.dropoff_address}</td>
-                      <td className="cp-num">{money(l.fare_cents)}</td>
-                      <td className="cp-num">{money(l.booking_fee_cents)}</td>
+                      <td className="cp-num">{money(l.fare_cents, currency)}</td>
+                      <td className="cp-num">{money(l.booking_fee_cents, currency)}</td>
                       <td className="cp-num cp-nowrap">
                         {cardMark(l) && <span className="cp-chip">{cardMark(l)}{(l.refunded_cents ?? 0) > 0 ? " *" : ""}</span>}{" "}
-                        {money(l.total_cents)}
+                        {money(l.total_cents, currency)}
                       </td>
                     </tr>
                   ))}
@@ -222,7 +224,7 @@ export default function Statement({
                   {zonedDate(p.received_on, "UTC", { dateStyle: "long" })}{p.note ? ` · ${p.note}` : ""}
                   {p.by_card ? ` · charged to ${cardName(p.card_brand, p.card_last4)}` : ""}
                 </span>
-                <b>{money(p.amount_cents)}</b>
+                <b>{money(p.amount_cents, currency)}</b>
               </div>
             ))}
           </section>
@@ -232,7 +234,7 @@ export default function Statement({
           <span>
             {late && "A ride marked with its month finished late and was not on that month's statement. "}
             {refunded && "* Net of a refund made before this statement was issued. "}
-            Pickup times are {s.company_name}&apos;s local time{zoneName ? ` (${zoneName})` : ""}. Amounts in CAD.
+            Pickup times are {s.company_name}&apos;s local time{zoneName ? ` (${zoneName})` : ""}. Amounts in {currency}.
           </span>
           <span>Statement prepared by Vellon for {s.company_name}</span>
         </footer>

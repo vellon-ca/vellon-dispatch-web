@@ -17,16 +17,18 @@ export default function Settings({
   supabase,
   business,
   onBusinessSaved,
+  currencyOf,
 }: {
   supabase: SupabaseClient;
   business: Business;
   onBusinessSaved: () => void;
+  currencyOf: (accountId: string) => string;
 }) {
   return (
     <main className="cp-main cp-page">
       <h1 className="cp-page-title">Settings</h1>
       <BusinessDetails key={business.id} supabase={supabase} business={business} onSaved={onBusinessSaved} />
-      <SpendingLimits key={`l-${business.id}`} supabase={supabase} businessId={business.id} />
+      <SpendingLimits key={`l-${business.id}`} supabase={supabase} businessId={business.id} currencyOf={currencyOf} />
       <Deliveries key={`d-${business.id}`} supabase={supabase} businessId={business.id} />
       <Managers key={`m-${business.id}`} supabase={supabase} businessId={business.id} businessName={business.name} />
     </main>
@@ -122,12 +124,12 @@ type LimitRow = {
 
 // "$1,500", "1500.5", "75" -> cents; "" -> null (no limit); anything else -> NaN.
 export function parseDollars(s: string): number | null {
-  const t = s.replace(/[$,\s]/g, "");
+  const t = s.replace(/[$£€,\s]/g, "");
   if (t === "") return null;
   if (!/^\d+(\.\d{1,2})?$/.test(t)) return NaN;
   return Math.round(parseFloat(t) * 100);
 }
-const field = (cents: number | null) => (cents == null ? "" : moneyWhole(cents));
+const field = (cents: number | null, currency: string) => (cents == null ? "" : moneyWhole(cents, currency));
 
 const LIMIT_REASONS: Record<string, string> = {
   bad_limit: "Limits must be more than $0.",
@@ -138,7 +140,9 @@ const LIMIT_REASONS: Record<string, string> = {
    ride can cost and may set a lower monthly limit of its own. One Save for the
    table; each changed row is saved with BOTH its values (the RPC writes both,
    and an empty field means no limit). */
-function SpendingLimits({ supabase, businessId }: { supabase: SupabaseClient; businessId: string }) {
+function SpendingLimits({ supabase, businessId, currencyOf }: {
+  supabase: SupabaseClient; businessId: string; currencyOf: (accountId: string) => string;
+}) {
   const [rows, setRows] = useState<LimitRow[] | null>(null);
   const [draft, setDraft] = useState<Record<string, { monthly: string; ride: string }>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -154,8 +158,8 @@ function SpendingLimits({ supabase, businessId }: { supabase: SupabaseClient; bu
       const list = (data ?? []) as LimitRow[];
       setRows(list);
       setDraft(Object.fromEntries(list.map((r) => [r.account_id, {
-        monthly: field(r.manager_monthly_limit_cents),
-        ride: field(r.manager_ride_limit_cents),
+        monthly: field(r.manager_monthly_limit_cents, currencyOf(r.account_id)),
+        ride: field(r.manager_ride_limit_cents, currencyOf(r.account_id)),
       }])));
     });
     return () => { alive = false; };
@@ -163,7 +167,7 @@ function SpendingLimits({ supabase, businessId }: { supabase: SupabaseClient; bu
 
   const dirty = (r: LimitRow) => {
     const d = draft[r.account_id];
-    return !!d && (d.monthly !== field(r.manager_monthly_limit_cents) || d.ride !== field(r.manager_ride_limit_cents));
+    return !!d && (d.monthly !== field(r.manager_monthly_limit_cents, currencyOf(r.account_id)) || d.ride !== field(r.manager_ride_limit_cents, currencyOf(r.account_id)));
   };
   const anyDirty = (rows ?? []).some(dirty);
 
@@ -177,7 +181,7 @@ function SpendingLimits({ supabase, businessId }: { supabase: SupabaseClient; bu
       if (Number.isNaN(monthly) || Number.isNaN(ride)) { errs[r.account_id] = "Enter an amount in dollars, like 75 or 1,500."; continue; }
       if (monthly === 0 || ride === 0) { errs[r.account_id] = LIMIT_REASONS.bad_limit; continue; }
       if (monthly != null && r.company_monthly_limit_cents != null && monthly > r.company_monthly_limit_cents) {
-        errs[r.account_id] = `${r.company_name} allows up to ${moneyWhole(r.company_monthly_limit_cents)} a month.`;
+        errs[r.account_id] = `${r.company_name} allows up to ${moneyWhole(r.company_monthly_limit_cents, currencyOf(r.account_id))} a month.`;
         continue;
       }
       todo.push({ r, monthly, ride });
@@ -204,7 +208,7 @@ function SpendingLimits({ supabase, businessId }: { supabase: SupabaseClient; bu
       : r));
     setDraft((d) => {
       const n = { ...d };
-      for (const [id, v] of Object.entries(done)) n[id] = { monthly: field(v.monthly), ride: field(v.ride) };
+      for (const [id, v] of Object.entries(done)) n[id] = { monthly: field(v.monthly, currencyOf(id)), ride: field(v.ride, currencyOf(id)) };
       return n;
     });
     setBusy(false);
@@ -253,7 +257,7 @@ function SpendingLimits({ supabase, businessId }: { supabase: SupabaseClient; bu
                       {errors[r.account_id] && <div className="cp-error-inline" role="alert">{errors[r.account_id]}</div>}
                     </td>
                     <td className={r.company_monthly_limit_cents == null ? "cp-muted" : undefined}>
-                      {r.company_monthly_limit_cents == null ? "None set" : moneyWhole(r.company_monthly_limit_cents)}
+                      {r.company_monthly_limit_cents == null ? "None set" : moneyWhole(r.company_monthly_limit_cents, currencyOf(r.account_id))}
                     </td>
                     <td>
                       <input className="cp-input cp-limit-input" inputMode="decimal" placeholder="No extra limit"
