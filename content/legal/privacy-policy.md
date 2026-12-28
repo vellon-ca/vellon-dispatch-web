@@ -1,6 +1,9 @@
 # Privacy Policy
 
-**Effective date:** to be set when published · **Last updated:** to be set when published
+**Effective date:** 28 December 2026 · **Last updated:** 28 December 2026
+
+If you already had an account on 28 December 2026, the changes in this version apply
+to you from 27 January 2027.
 
 Vellon Inc. ("Vellon", "we", "us") makes **Vellon Dispatch** — taxi dispatch software
 that we license to taxi companies. We are a software vendor. We do not operate

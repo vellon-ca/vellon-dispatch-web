@@ -1,6 +1,9 @@
 # Terms of Service
 
-**Effective date:** to be set when published · **Last updated:** to be set when published
+**Effective date:** 28 December 2026 · **Last updated:** 28 December 2026
+
+If you already had an account on 28 December 2026, the changes in this version apply
+to you from 27 January 2027.
 
 These terms are an agreement between you and **Vellon Inc.**, a Nova Scotia
 company ("Vellon", "we", "us"), about your use of the **Vellon** mobile app, the
