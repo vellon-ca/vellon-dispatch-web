@@ -1,9 +1,6 @@
 # Politique de confidentialité
 
-**Date d'entrée en vigueur :** 28 décembre 2026 · **Dernière mise à jour :** 28 décembre 2026
-
-Si vous aviez déjà un compte le 28 décembre 2026, les changements de cette version
-s'appliquent à vous à compter du 27 janvier 2027.
+**Date d'entrée en vigueur :** 30 décembre 2026 · **Dernière mise à jour :** 30 décembre 2026
 
 *Cette version française est une traduction de la [version anglaise](/privacy). En
 cas de divergence entre les deux, la version anglaise prévaut, dans la mesure

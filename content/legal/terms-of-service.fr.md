@@ -1,9 +1,6 @@
 # Conditions d'utilisation
 
-**Date d'entrée en vigueur :** 28 décembre 2026 · **Dernière mise à jour :** 28 décembre 2026
-
-Si vous aviez déjà un compte le 28 décembre 2026, les changements de cette version
-s'appliquent à vous à compter du 27 janvier 2027.
+**Date d'entrée en vigueur :** 30 décembre 2026 · **Dernière mise à jour :** 30 décembre 2026
 
 *Cette version française est une traduction de la [version anglaise](/terms). En
 cas de divergence entre les deux, la version anglaise prévaut, dans la mesure
@@ -14,12 +11,6 @@ société de la Nouvelle-Écosse (« Vellon », « nous »), au sujet de votre u
 de l'application mobile **Vellon**, du tableau de bord **Vellon Dispatch** et du
 site Web des comptes d'entreprise (ensemble, « l'application »).
 
-**Si vous habitez aux États-Unis, veuillez lire
-[Si vous habitez aux États-Unis](#si-vous-habitez-aux-etats-unis). Cette section
-exige que la plupart des litiges soient réglés par arbitrage individuel plutôt que
-devant un tribunal, sans action collective ni procès devant jury, et vous explique
-comment vous y soustraire.**
-
 Veuillez lire d'abord [Ce que Vellon est, et ce qu'il n'est pas](#ce-que-vellon-est-et-ce-quil-nest-pas).
 La section est courte, et c'est celle que la plupart des gens croient déjà
 connaître.
@@ -27,6 +18,11 @@ connaître.
 En créant un compte ou en utilisant l'application, vous acceptez les présentes
 conditions, et vous acceptez de recevoir nos avis et documents par voie
 électronique. Si vous ne les acceptez pas, n'utilisez pas l'application.
+
+Certaines conditions dépendent de l'endroit où vous habitez. Aux États-Unis,
+[une section supplémentaire](#si-vous-habitez-aux-etats-unis) s'applique, y compris
+la façon dont les litiges sont réglés (arbitrage individuel) et la façon de vous y
+soustraire.
 
 - [Ce que Vellon est, et ce qu'il n'est pas](#ce-que-vellon-est-et-ce-quil-nest-pas)
 - [Votre compte](#votre-compte)
@@ -595,9 +591,12 @@ Dans toute la mesure permise par la loi :
   utilise le logiciel.
 - Notre responsabilité totale envers vous, pour tout ce qui découle du logiciel,
   est limitée au plus élevé des montants suivants : **100 $**, ou le total des
-  tarifs que vous avez payés par l'application au cours des **six mois** qui ont
-  précédé la naissance de la réclamation. Les 100 $ sont dans la monnaie du pays où
-  vous habitez, et en dollars canadiens si ce pays n'est ni le Canada ni les
+  **frais de réservation** compris dans les courses et les livraisons que vous avez
+  payées au cours des **six mois** qui ont précédé la naissance de la réclamation. Les
+  tarifs ne sont pas comptés, parce qu'ils reviennent à l'entreprise de taxi ou à son
+  chauffeur, et non à nous. Pour un compte d'entreprise, il s'agit d'une seule limite
+  pour l'entreprise et toute personne qui réclame par son intermédiaire. Les 100 $ sont dans
+  la monnaie du pays où vous habitez, et en dollars canadiens si ce pays n'est ni le Canada ni les
   États-Unis.
 - Ces limites s'appliquent quel que soit le fondement de la réclamation, y compris la
   négligence, et même si nous savions que la perte était possible.

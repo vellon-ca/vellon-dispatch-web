@@ -1,25 +1,21 @@
 # Terms of Service
 
-**Effective date:** 28 December 2026 · **Last updated:** 28 December 2026
-
-If you already had an account on 28 December 2026, the changes in this version apply
-to you from 27 January 2027.
+**Effective date:** 30 December 2026 · **Last updated:** 30 December 2026
 
 These terms are an agreement between you and **Vellon Inc.**, a Nova Scotia
 company ("Vellon", "we", "us"), about your use of the **Vellon** mobile app, the
 **Vellon Dispatch** dashboard, and the business account website (together, "the
 app").
 
-**If you live in the United States, please read
-[If you live in the United States](#if-you-live-in-the-united-states). It requires
-most disputes to be settled by individual arbitration instead of in court, with no
-class actions or jury trials, and tells you how to opt out.**
-
 Please read [What Vellon is, and what it is not](#what-vellon-is-and-what-it-is-not)
 first. It is short, and it is the part most people assume they already know.
 
 By creating an account or using the app, you agree to these terms, and to receive
 notices and records from us electronically. If you do not agree, do not use the app.
+
+Some terms depend on where you live. In the United States,
+[an additional section](#if-you-live-in-the-united-states) applies, including how
+disputes are resolved (individual arbitration) and how to opt out.
 
 - [What Vellon is, and what it is not](#what-vellon-is-and-what-it-is-not)
 - [Your account](#your-account)
@@ -505,8 +501,11 @@ To the fullest extent the law allows:
   a ride, a delivery, a vehicle, or the conduct of a taxi company, driver, passenger
   or anyone else using the software.
 - Our total liability to you for everything arising out of the software, taken
-  together, is limited to the greater of **$100** and the total amount of fares
-  you paid through the app in the **six months** before the claim arose. The $100 is
+  together, is limited to the greater of **$100** and the total **booking fees**
+  included in the rides and deliveries you paid for in the **six months** before the
+  claim arose. Fares are not counted, because they belong to the taxi company or its
+  driver, not to us. For a business account, this is one limit for the business and
+  everyone claiming through it. The $100 is
   in the currency of the country where you live, and in Canadian dollars if that is
   neither Canada nor the United States.
 - These limits apply whatever the claim is based on, including negligence, and even
