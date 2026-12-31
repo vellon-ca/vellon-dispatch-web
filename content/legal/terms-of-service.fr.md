@@ -425,8 +425,8 @@ constitué de renseignements personnels d'autres personnes.
   Vos actions dans le tableau de bord sont consignées sous le vôtre.
 - **Lorsque quelqu'un réserve par téléphone**, ne saisissez que ce dont la course a
   besoin. Avant de nous donner un numéro de cellulaire, dites à la personne qu'elle
-  pourrait recevoir un texto au sujet de sa course, et ne le saisissez pas si elle
-  refuse.
+  pourrait recevoir un texto au sujet de sa course, et qu'elle peut répondre STOP
+  pour ne plus en recevoir.
 - **Les administrateurs** doivent retirer l'accès d'une personne dès qu'elle n'en a
   plus besoin, et doivent avoir l'autorité de modifier les réglages qu'ils modifient.
 

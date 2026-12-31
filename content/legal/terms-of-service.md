@@ -361,8 +361,8 @@ histories, drivers' locations — is other people's personal information.
 - **Do not share your sign-in.** Every person needs their own account. Your actions
   in the dashboard are logged against yours.
 - **When someone books by phone**, enter only what the ride needs. Before you give
-  us a mobile number, tell the caller they may get a text about their ride, and do
-  not enter it if they say no.
+  us a mobile number, tell the caller they may get a text about their ride, and that
+  they can reply STOP to stop texts.
 - **Administrators** must remove a person's access as soon as they stop needing it,
   and must have the authority to change the settings they change.
 
