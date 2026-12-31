@@ -62,9 +62,9 @@ export default function DeleteAccountPage() {
               </li>
             </ol>
             <p>
-              It takes effect immediately. A passenger with a ride in progress
-              or booked is asked to finish or cancel it first; a driver carrying a passenger
-              has the request completed as soon as that trip ends.
+              It takes effect immediately. You can&rsquo;t delete during a ride or
+              delivery, so finish it first. If a passenger has something booked
+              for later, the app says so, and cancels it if they go ahead.
             </p>
           </Section>
 
@@ -101,8 +101,8 @@ export default function DeleteAccountPage() {
               <li>
                 <span className="text-fg">Trip records, receipts and fares</span>{" "}
                 are kept for at least 6 years, because they are the taxi
-                company&rsquo;s financial records and Canadian tax law requires
-                it. A passenger&rsquo;s trips and reviews are detached from them
+                company&rsquo;s financial records and tax law requires a
+                business to keep its books for years (6 in Canada). A passenger&rsquo;s trips and reviews are detached from them
                 so they no longer name you.
               </li>
               <li>

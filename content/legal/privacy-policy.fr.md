@@ -1,12 +1,12 @@
 # Politique de confidentialité
 
-**Date d'entrée en vigueur :** 1er octobre 2026 · **Dernière mise à jour :** 4 décembre 2026
+**Date d'entrée en vigueur :** 30 décembre 2026 · **Dernière mise à jour :** 30 décembre 2026
 
 *Cette version française est une traduction de la [version anglaise](/privacy). En
 cas de divergence entre les deux, la version anglaise prévaut, dans la mesure
 permise par la loi.*
 
-Vellon (« Vellon », « nous ») conçoit **Vellon Dispatch**, un logiciel de
+Vellon Inc. (« Vellon », « nous ») conçoit **Vellon Dispatch**, un logiciel de
 répartition de taxis que nous offrons sous licence à des entreprises de taxi.
 Nous sommes un fournisseur de logiciels. Nous n'exploitons pas de taxis, nous
 n'employons pas de chauffeurs et n'en engageons pas à contrat, et nous
@@ -14,17 +14,23 @@ n'organisons pas de transport. Lorsque vous réservez une course, votre contrat
 pour cette course est conclu avec l'entreprise de taxi, et non avec nous.
 
 La présente politique explique quels renseignements personnels sont recueillis
-par l'application mobile Vellon Dispatch, par le tableau de bord de la centrale
-et par les sites Web de Vellon (vellon.ca et dispatch.vellon.ca), pourquoi ils le sont, à qui ils sont communiqués, où
-ils sont conservés, et comment les récupérer ou les faire supprimer.
+par l'application mobile Vellon, par le tableau de bord de la centrale, par le site
+Web des comptes d'entreprise (corporate.vellon.ca) et par les sites Web de Vellon
+(vellon.ca, dispatch.vellon.ca et go.vellon.ca), pourquoi ils le sont, à qui ils sont
+communiqués, où ils sont conservés, et comment les récupérer ou les faire supprimer.
 
-Elle s'applique à quatre groupes de personnes, et ce que nous détenons diffère
+Elle s'applique à plusieurs groupes de personnes, et ce que nous détenons diffère
 sensiblement de l'un à l'autre. Lisez la section qui vous concerne :
 
 - [Passagers](#passagers) — vous avez réservé une course dans l'application
 - [Chauffeurs](#chauffeurs) — vous conduisez pour une entreprise de taxi qui utilise Vellon Dispatch
 - [Personnel de la centrale](#personnel-de-la-centrale) — vous utilisez le tableau de bord de la centrale
 - [Réservations par téléphone](#reservations-par-telephone-passagers-invites) — vous avez appelé l'entreprise de taxi sans jamais utiliser l'application
+- [Colis](#colis) — vous envoyez un colis, ou quelqu'un vous en envoie un
+- [Comptes d'entreprise](#comptes-dentreprise) — vous gérez un compte d'entreprise, ou vous voyagez sur un tel compte
+
+Si vous habitez aux États-Unis, lisez aussi
+[Si vous habitez aux États-Unis](#si-vous-habitez-aux-etats-unis).
 
 ---
 
@@ -87,7 +93,7 @@ du système et non d'une promesse sur nos intentions.
 |---|---|
 | Nom | Affiché à votre chauffeur pour qu'il vous trouve ; imprimé sur les reçus |
 | Numéro de cellulaire | Votre moyen de connexion, sauf si vous vous connectez par courriel ; et le moyen de vous envoyer les rappels de course par texto |
-| Adresse courriel (facultative) | Reçus par courriel, et autre moyen de connexion |
+| Adresse courriel | Reçus par courriel, avis importants, et autre moyen de connexion |
 | Photo de profil (facultative) | Affichée à votre chauffeur au départ |
 | Adresses et coordonnées du départ et de la destination | Pour établir le tarif, répartir la course et l'effectuer |
 | Historique des courses — heures, adresses, tarif, mode de paiement, état | Votre historique, le registre de l'entreprise de taxi, les reçus et les contestations |
@@ -125,6 +131,8 @@ votre statut d'inscription, ni vos notes.
   écrire, la communication passe par un numéro masqué temporaire, de sorte que ni
   l'un ni l'autre ne voit le vrai numéro de l'autre. Cette ligne masquée est
   libérée après la course.
+- **Les gestionnaires de votre compte d'entreprise**, si vous y portez une course,
+  peuvent voir cette course. Voir [Comptes d'entreprise](#comptes-dentreprise).
 - **Le personnel de la centrale de l'entreprise de taxi** peut voir vos courses
   avec cette entreprise, y compris les adresses, le tarif, votre nom et votre
   numéro — les mêmes renseignements qu'un répartiteur aurait notés dans un
@@ -162,8 +170,8 @@ votre statut d'inscription, ni vos notes.
   jamais celles que vous faites avec une autre entreprise, ni les autres
   entreprises que vous utilisez.
 - **Vellon** peut voir les registres de courses et de tarifs, parce que nos frais
-  correspondent à un pourcentage des tarifs et parce que nous exploitons le
-  système et en assurons le soutien.
+  sont calculés à partir de ceux-ci et parce que nous exploitons le système et en
+  assurons le soutien.
 
 ---
 
@@ -207,6 +215,17 @@ Plus précisément :
   transportiez un passager. Voir
   [Conservation](#combien-de-temps-nous-conservons-les-renseignements).
 
+**Données cartographiques sur votre itinéraire.** Pendant une course, l'application
+recherche les panneaux d'arrêt, les feux de circulation et les limites de vitesse le
+long de votre itinéraire. Pour ce faire, votre téléphone envoie des points de
+l'itinéraire à des serveurs cartographiques publics d'OpenStreetMap. Nous ne leur
+envoyons ni votre nom ni votre compte, mais, comme tout site Web, ils peuvent voir
+l'adresse Internet de votre téléphone.
+
+**Secteurs achalandés.** L'application peut montrer aux chauffeurs où les courses sont
+habituellement demandées. Elle utilise des totaux tirés de courses passées, jamais les
+trajets d'un passager en particulier.
+
 Si vous retirez l'autorisation de localisation, l'application ne peut plus vous
 attribuer de courses, puisque l'attribution dépend de qui se trouve le plus près.
 Pour cesser d'être suivi, il suffit de vous mettre hors ligne.
@@ -220,6 +239,7 @@ Pour cesser d'être suivi, il suffit de vous mettre hors ligne.
 | Numéro de voiture et numéro de chauffeur | Les identifiants que votre entreprise vous attribue, à vous et au véhicule |
 | Code d'invitation utilisé à l'inscription | Seul un chauffeur invité par l'entreprise peut créer un compte chauffeur |
 | Début et fin du quart, et temps d'inactivité | Rapports d'exploitation de votre entreprise |
+| Offres de course que vous acceptez, refusez ou manquez | Répartir les offres équitablement, et registres de votre entreprise |
 | Un identifiant d'appareil | Votre compte fonctionne sur un seul appareil à la fois, pour empêcher les connexions partagées |
 | Jeton de notification poussée | Les offres de course sont envoyées à votre appareil |
 | Évaluations en étoiles et avis de passagers à votre sujet | Vous voyez votre note moyenne. Les commentaires écrits sont transmis à l'entreprise de taxi, pas à vous |
@@ -236,7 +256,9 @@ renseignements sur votre véhicule et votre appareil sont retirés, votre connex
 est fermée et votre numéro de téléphone est libéré pour que vous puissiez vous
 inscrire de nouveau plus tard — par exemple auprès d'une autre entreprise de
 taxi. Les courses elles-mêmes demeurent dans les registres de votre ancienne
-entreprise. Voir [Fermer votre compte](#fermer-votre-compte).
+entreprise. Si c'est plutôt l'entreprise qui vous retire, votre nom reste sur les
+courses que vous avez effectuées pour elle, dans ses registres. Voir
+[Fermer votre compte](#fermer-votre-compte).
 
 ---
 
@@ -297,9 +319,55 @@ Cette fiche contient votre nom, votre numéro et la course. Elle ne contient ni
 compte, ni mot de passe, ni carte, ni aucune position autre que les adresses de
 la course elle-même.
 
+- **Textos.** Si vous réservez une course pour plus tard, vous pourriez recevoir un
+  texto de rappel. Répondez STOP pour ne plus recevoir de textos. Nous n'envoyons pas
+  de marketing.
+- **Appels.** Votre chauffeur peut vous appeler au moyen d'un numéro masqué temporaire,
+  de sorte qu'il ne voit pas le vôtre. Les appels ne sont **pas enregistrés**.
+
 Pour la consulter, la faire corriger ou la faire retirer, communiquez avec
 l'entreprise de taxi que vous avez appelée, ou écrivez-nous à
 **support@vellon.ca** et nous transmettrons votre demande.
+
+---
+
+## Colis
+
+**Si vous envoyez un colis**, nous conservons ce que vous saisissez : les adresses, la
+nature du colis, la personne qui le remet, ainsi que le nom et le numéro de téléphone
+du destinataire. Nous conservons aussi la façon dont il a été livré : les heures, le nom
+de la personne qui l'a pris et l'utilisation ou non du NIP. L'entreprise de taxi et le
+chauffeur voient ce dont ils ont besoin pour le livrer.
+
+**Si quelqu'un vous envoie un colis**, l'expéditeur nous donne votre nom, votre numéro
+de téléphone et votre adresse, même si vous n'avez jamais utilisé l'application. Nous
+ne nous en servons que pour le livrer :
+
+- Nous vous envoyons un texto lorsqu'il est ramassé, avec un NIP à donner au chauffeur,
+  et un autre s'il est annulé. Répondez STOP pour ne plus recevoir de textos ;
+  l'expéditeur peut alors vous donner le NIP.
+- Le chauffeur peut vous appeler au moyen d'un numéro masqué.
+- Si vous avez un compte Vellon avec le même numéro de téléphone vérifié, vous pouvez
+  suivre la livraison dans l'application.
+- L'expéditeur voit si le colis a été livré et le nom de la personne qui l'a pris.
+
+Les détails de la livraison sont conservés avec le registre de la course, pendant la
+même durée. Voir
+[Combien de temps nous conservons les renseignements](#combien-de-temps-nous-conservons-les-renseignements).
+
+---
+
+## Comptes d'entreprise
+
+**Si vous gérez un compte d'entreprise**, nous détenons votre nom, votre adresse
+courriel professionnelle, l'entreprise que vous gérez, ses renseignements de
+facturation et les modifications que vous apportez au compte. Si l'entreprise paie par
+carte, c'est Stripe qui détient la carte, et non nous.
+
+**Si vous voyagez sur un compte d'entreprise**, ses gestionnaires peuvent voir votre
+nom, vos coordonnées, ainsi que les courses et les livraisons qui y sont portées, y
+compris les adresses, les heures et le prix. Ces renseignements figurent aussi sur les
+relevés que reçoit l'entreprise. **Ils ne voient jamais vos courses personnelles.**
 
 ---
 
@@ -310,21 +378,36 @@ reçoit que ce dont il a besoin pour faire son travail.
 
 | Fournisseur | Ce dont il s'occupe | Où |
 |---|---|---|
-| **Supabase** (base de données, comptes, stockage de fichiers) | Tout ce qui est décrit ci-dessus | **États-Unis** (`us-east-1`) |
+| **Supabase** (base de données, comptes, stockage de fichiers) | Tout ce qui est décrit ci-dessus, sauf ce qui est indiqué ci-dessous | **États-Unis** (`us-east-1`) |
 | **Stripe** | Cartes enregistrées, sur le compte Stripe de Vellon; paiements par carte, sur le compte Stripe de l'entreprise de taxi | États-Unis, avec traitement à l'échelle mondiale |
-| **Twilio** | Codes par texto et rappels de course ; appels et textos masqués entre passagers et chauffeurs | États-Unis |
+| **Twilio** | Codes par texto, rappels de course et textos de livraison ; appels et textos masqués | États-Unis |
 | **Resend** | Reçus et codes de connexion par courriel, et messages envoyés au moyen des formulaires de nos sites | États-Unis |
 | **Google Maps Platform** | Recherche d'adresses, calcul de distances et d'itinéraires | Mondial |
+| **OpenStreetMap** (serveurs cartographiques publics) | Panneaux d'arrêt, feux de circulation et limites de vitesse sur l'itinéraire d'un chauffeur | Mondial |
 | **Expo / Apple / Google** | Acheminement des notifications poussées vers votre appareil | Mondial |
-| **Vercel** | Hébergement du tableau de bord de la centrale et des sites Web de Vellon | Mondial |
+| **Vercel** | Hébergement du tableau de bord de la centrale, du site Web des comptes d'entreprise et des sites Web de Vellon | Mondial |
 
 **Vos renseignements sont conservés aux États-Unis.** Nos bases de données sont
-hébergées dans une région américaine. Les lois canadiennes sur la protection des
-renseignements personnels le permettent, et nous le disons clairement parce que
-cela a une conséquence réelle : tant qu'ils s'y trouvent, les autorités
+hébergées dans une région américaine. Si vous êtes au Canada, les lois canadiennes sur
+la protection des renseignements personnels le permettent, et nous le disons clairement
+parce que cela a une conséquence réelle : tant qu'ils s'y trouvent, les autorités
 américaines pourraient en exiger l'accès en vertu du droit américain, selon des
-procédures différentes de celles du Canada. Nos fournisseurs sont tenus par
-contrat de ne les traiter que selon nos instructions et de les protéger.
+procédures différentes de celles du Canada. Les fournisseurs qui conservent les
+renseignements de votre compte sont tenus par contrat de ne les traiter que selon nos
+instructions et de les protéger.
+
+**Numéros de téléphone et textos.** Les numéros de cellulaire, et votre accord à
+recevoir des textos, ne sont **jamais vendus, ni jamais communiqués à des tiers ou à des
+sociétés affiliées pour leur propre marketing**. Ils ne sont transmis qu'aux
+fournisseurs qui acheminent les textos pour nous, à l'entreprise de taxi et aux
+personnes décrites dans la présente politique.
+
+**Autres cas où nous pouvons communiquer des renseignements.** Nous pouvons en
+communiquer lorsque la loi l'exige, par exemple en vertu d'une ordonnance valide d'un
+tribunal ; lorsque c'est nécessaire pour protéger la sécurité de quelqu'un ou pour se
+défendre contre une réclamation en justice ; à l'assureur de l'entreprise de taxi, par
+l'entremise de celle-ci, après un accident ou une plainte ; et à une société qui
+reprendrait Vellon Dispatch, laquelle devra respecter la présente politique.
 
 Lorsque vous tapez une adresse, ce texte est envoyé à Google pour obtenir des
 suggestions. Lorsque nous calculons un tarif ou un itinéraire, les coordonnées du
@@ -352,12 +435,13 @@ plus tôt si vous le demandez.
 
 | Quoi | Combien de temps |
 |---|---|
-| Registres de courses, reçus et tarifs | **Au moins 6 ans.** Ce sont les registres financiers de l'entreprise de taxi, et les lois fiscales canadiennes obligent une entreprise à conserver ses livres et registres pendant cette durée. Nous les détenons pour le compte de l'entreprise |
+| Registres de courses et de livraisons, reçus et tarifs, y compris le nom et le numéro de téléphone d'un destinataire | **Au moins 6 ans.** Ce sont les registres financiers de l'entreprise de taxi, et les lois fiscales obligent une entreprise à conserver ses livres pendant des années (6 au Canada). Ils servent aussi à régler les contestations et les réclamations. Nous les détenons pour le compte de l'entreprise |
 | Historique des positions des chauffeurs — la trace des déplacements d'un véhicule pendant un quart | **12 mois.** C'est le registre de flotte de l'entreprise de taxi. La contestation d'un tarif, la plainte d'un passager, une rétrofacturation ou une réclamation d'assurance ou en justice visant une course précise peut survenir des mois après les faits, et il s'agit du seul registre de l'endroit où se trouvait réellement le véhicule. Il est conservé que le véhicule ait transporté ou non un passager à ce moment-là, parce qu'une question sur les déplacements d'un chauffeur ne se limite pas aux minutes pendant lesquelles il effectuait une course |
 | Votre position actuelle | Remplacée en continu ; seule la dernière position est conservée comme « l'endroit où vous êtes maintenant » |
 | Messages échangés pendant une course | Conservés avec le registre de la course. Les messages copiés dans un signalement sont conservés avec celui-ci |
 | Registres des appels et des textos masqués — le fait qu'un appel ou un texto a eu lieu, et la durée d'ouverture de la ligne | Conservés avec le registre de la course. **Les deux vrais numéros de téléphone sont supprimés dès la fermeture de la ligne masquée**, de sorte que ce qui reste n'indique pas à quels numéros les parties pouvaient être jointes |
 | Inscriptions commencées et jamais terminées | Supprimées automatiquement après 7 jours |
+| Comptes d'entreprise et relevés | Conservés avec les registres des courses qu'ils visent |
 | Compte et profil de passager | Jusqu'à ce que vous le supprimiez |
 | Compte et profil de chauffeur | Jusqu'à ce que vous le supprimiez ; il est ensuite anonymisé comme il est décrit ci-dessus |
 | Signalements de sécurité, y compris les signalements et blocages faits depuis le clavardage de la course | Conservés même si la personne qui les a déposés supprime son compte, avec les noms tels qu'ils étaient au moment du dépôt. Le signalement d'une conduite dangereuse ne doit pas disparaître parce que quelqu'un a fermé une application |
@@ -383,7 +467,8 @@ course consigne ce qui s'est passé : il est corrigé par l'entreprise de taxi, 
 nous ne l'écrasons pas.
 
 **Retrait du consentement.** Vous pouvez à tout moment désactiver l'autorisation
-de localisation, désactiver les notifications, supprimer des cartes et des lieux
+de localisation, désactiver les notifications, mettre fin aux textos en répondant
+STOP, supprimer des cartes et des lieux
 enregistrés, et cesser d'utiliser le service. Certains retraits mettent fin au
 service au lieu de le restreindre : sans localisation, nous ne pouvons pas
 attribuer de courses à un chauffeur, et sans numéro de téléphone ni courriel,
@@ -410,15 +495,15 @@ Vous pouvez supprimer votre compte vous-même, dans l'application.
   celui de chaque entreprise, sont supprimées. Vos courses et vos avis sont
   détachés de vous, de sorte que les registres financiers de chaque entreprise de
   taxi restent complets sans vous nommer. Vous ne pouvez pas supprimer votre
-  compte pendant une course ni si vous avez des courses réservées : terminez-les
-  ou annulez-les d'abord, car une retenue active sur une carte ne doit pas se
-  retrouver rattachée à personne. Si vous conduisez aussi pour une entreprise,
-  supprimez d'abord ce compte dans l'application chauffeur.
+  compte pendant une course ou une livraison. Si vous avez une réservation pour plus
+  tard, l'application vous le dit, et l'annule si vous poursuivez. Si vous conduisez
+  aussi pour une entreprise, l'application vous demande si vous voulez supprimer
+  également ce compte.
 - **Chauffeurs :** Profil → Supprimer le compte. Votre compte est anonymisé et
   fermé comme il est décrit dans la section [Chauffeurs](#chauffeurs), et votre
   numéro de téléphone est libéré pour que vous puissiez vous inscrire de nouveau
-  plus tard. Si vous transportez un passager, la demande est exécutée dès la fin
-  de cette course.
+  plus tard. Si une course est en cours, terminez-la d'abord ; dans certaines versions
+  de l'application, la demande est exécutée dès la fin de cette course.
 - **Personnel de la centrale :** votre employeur contrôle votre accès.
   Adressez-vous à votre administrateur.
 
@@ -448,9 +533,59 @@ restauré.
   ne peuvent donc pas y être perdus.
 
 Aucun système n'est parfaitement sûr. S'il se produit une atteinte qui présente
-un risque réel de préjudice grave pour vous, nous vous en aviserons et nous en
-aviserons le Commissariat à la protection de la vie privée du Canada, comme la
-loi l'exige.
+un risque réel de préjudice grave pour vous, nous vous en aviserons, et nous en
+aviserons le Commissariat à la protection de la vie privée du Canada ou l'autorité de
+l'endroit où vous habitez, comme la loi l'exige.
+
+---
+
+## Si vous habitez aux États-Unis
+
+Cette section s'ajoute au reste de la présente politique. Nous offrons ces choix à toute
+personne aux États-Unis, quel que soit l'État où elle habite, même lorsque la loi ne
+l'exige pas d'une société de notre taille.
+
+**Ce que nous recueillons.** Selon les termes qu'emploient certaines lois d'État : des
+identifiants (nom, numéro de téléphone, courriel, adresse Internet, identifiant
+d'appareil) ; des dossiers et des transactions de clients (courses, livraisons, tarifs,
+quatre derniers chiffres d'une carte) ; la localisation (adresses de départ et de
+destination, et position précise des chauffeurs pendant leur quart) ; les messages, les
+avis et les photos que vous fournissez ; et des renseignements professionnels sur les
+chauffeurs et le personnel. Ils proviennent de vous, de votre appareil, de l'entreprise
+de taxi, ou de quelqu'un qui réserve pour vous ou qui vous envoie un colis. Les raisons
+pour lesquelles nous les avons, et à qui ils sont transmis, sont décrites dans les
+sections ci-dessus.
+
+**Nous ne vendons pas vos renseignements personnels, et nous ne les communiquons pas à
+des fins de publicité qui vous suit dans d'autres applications et sites Web.** Nous
+n'avons fait ni l'un ni l'autre.
+
+**Renseignements sensibles.** Certains États considèrent comme sensibles la position
+précise, les identifiants de connexion et le contenu des messages. Nous ne les
+utilisons que pour offrir le service, en assurer la sécurité et respecter la loi. Nous
+n'utilisons pas vos déplacements pour déduire votre état de santé, votre religion ou
+quoi que ce soit d'autre à votre sujet.
+
+**Vos choix.** Vous pouvez nous demander :
+
+- de vous dire ce que nous détenons à votre sujet, et de vous en donner une copie ;
+- de le corriger ; ou
+- de le supprimer, sauf ce que nous ou l'entreprise de taxi devons conserver, comme les
+  registres de courses.
+
+Écrivez à **support@vellon.ca**, ou servez-vous de l'application. Nous confirmerons
+qu'il s'agit bien de vous en envoyant un code à votre numéro de téléphone ou à votre
+courriel. Quelqu'un d'autre peut faire la demande pour vous si vous confirmez qu'il y
+est autorisé. Nous répondrons dans un délai de **45 jours**, et nous ne vous traiterons
+pas différemment pour l'avoir demandé. Si nous refusons, vous pouvez répondre et nous
+demander de réexaminer la demande, et vous pouvez porter plainte auprès du procureur
+général de votre État.
+
+**Signaux « Do Not Track » (ne pas me suivre).** Nous ne vous suivons pas dans d'autres
+applications ou sites Web ; les applications et les sites fonctionnent donc de la même
+façon, que votre navigateur envoie ou non un signal « Do Not Track » ou Global Privacy
+Control. Nous ne permettons ni aux annonceurs ni aux courtiers en données d'y recueillir
+des renseignements sur votre activité.
 
 ---
 
@@ -458,7 +593,7 @@ loi l'exige.
 
 Vellon Dispatch est destiné aux adultes. Nous ne recueillons pas la date de
 naissance et nous ne pouvons donc vérifier l'âge de personne. Nous ne recueillons
-pas sciemment de renseignements auprès d'enfants et nous ne leur destinons pas le
+pas sciemment de renseignements auprès d'enfants, y compris de moins de 13 ans, et nous ne leur destinons pas le
 service. Si vous croyez qu'un enfant a créé un compte, écrivez à
 **support@vellon.ca** et nous le retirerons.
 
@@ -469,14 +604,14 @@ service. Si vous croyez qu'un enfant a créé un compte, écrivez à
 Lorsque la présente politique change, nous publions la nouvelle version à cette
 adresse et nous mettons à jour la date qui figure en haut. Si un changement
 touche de façon importante l'utilisation que nous faisons de vos renseignements,
-nous afficherons aussi un avis dans l'application. En continuant d'utiliser le
-service après un changement, vous acceptez la politique mise à jour.
+nous vous en aviserons aussi par courriel ou dans l'application avant qu'il
+s'applique, et nous vous demanderons votre accord lorsque la loi l'exige.
 
 ---
 
 ## Nous joindre, et comment porter plainte
 
-**Vellon** — **support@vellon.ca**
+**Vellon Inc.** — **support@vellon.ca**
 
 Le courriel est le moyen le plus rapide de nous joindre et la meilleure façon de
 présenter une demande relative à la vie privée. Si vous préférez correspondre sur
@@ -485,10 +620,12 @@ papier, demandez-le par courriel et nous vous donnerons une adresse postale.
 Écrivez-nous d'abord — la plupart des demandes se règlent rapidement, et nous
 répondrons dans un délai de 30 jours.
 
-Si notre réponse ne vous satisfait pas, vous pouvez porter plainte auprès du
+Si notre réponse ne vous satisfait pas et que vous habitez au Canada, vous pouvez
+porter plainte auprès du
 **Commissariat à la protection de la vie privée du Canada** : 30, rue Victoria,
 Gatineau (Québec) K1A 1H3 — 1-800-282-1376 —
 [priv.gc.ca](https://www.priv.gc.ca).
+Aux États-Unis, adressez-vous au procureur général de votre État.
 
 Si votre plainte porte sur un chauffeur, un tarif ou une décision de
 répartition, c'est d'abord à l'entreprise de taxi qu'il faut vous adresser ; son

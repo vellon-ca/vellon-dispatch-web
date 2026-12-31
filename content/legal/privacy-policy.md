@@ -1,25 +1,31 @@
 # Privacy Policy
 
-**Effective date:** 1 October 2026 · **Last updated:** 4 December 2026
+**Effective date:** 30 December 2026 · **Last updated:** 30 December 2026
 
-Vellon ("Vellon", "we", "us") makes **Vellon Dispatch** — taxi dispatch software
+Vellon Inc. ("Vellon", "we", "us") makes **Vellon Dispatch** — taxi dispatch software
 that we license to taxi companies. We are a software vendor. We do not operate
 taxis, we do not employ or contract drivers, and we do not arrange
 transportation. When you book a ride, your contract for that ride is with the
 taxi company, not with us.
 
-This policy explains what personal information the Vellon Dispatch mobile app,
-the dispatch dashboard, and the Vellon websites (vellon.ca and dispatch.vellon.ca)
+This policy explains what personal information the Vellon mobile app,
+the dispatch dashboard, the business account website (corporate.vellon.ca), and the
+Vellon websites (vellon.ca, dispatch.vellon.ca and go.vellon.ca)
 collect, why, who it is shared
 with, where it is stored, and how to get it back or have it deleted.
 
-It applies to four groups of people, and what we hold is materially different for
+It applies to several groups of people, and what we hold is materially different for
 each. Read the section that describes you:
 
 - [Passengers](#passengers) — you booked a ride in the app
 - [Drivers](#drivers) — you drive for a taxi company that uses Vellon Dispatch
 - [Dispatch staff](#dispatch-staff) — you use the dispatch dashboard
 - [Phone bookings](#phone-bookings-guest-passengers) — you called the taxi company and never used the app
+- [Packages](#packages) — you send a package, or someone sends one to you
+- [Business accounts](#business-accounts) — you manage a business account, or ride on one
+
+If you live in the United States, also read
+[If you live in the United States](#if-you-live-in-the-united-states).
 
 ---
 
@@ -75,7 +81,7 @@ rather than a promise about our intentions.
 |---|---|
 | Name | Shown to your driver so they can find you; printed on receipts |
 | Mobile number | How you sign in, unless you sign in by email; and how ride reminders reach you by SMS |
-| Email address (optional) | Emailed receipts, and another way to sign in |
+| Email address | Emailed receipts, important notices, and another way to sign in |
 | Profile photo (optional) | Shown to your driver at pickup |
 | Pickup and drop-off addresses and coordinates | To price, dispatch, and complete the ride |
 | Trip history — times, addresses, fare, payment method, status | Your ride history, the taxi company's record, receipts, and disputes |
@@ -110,6 +116,8 @@ record, enrolment status, or grades.
   number.** If you and your driver need to speak or text, the call is connected
   through a temporary masked number, so neither of you sees the other's real
   number. That masked line is released after the trip.
+- **Your business account's managers**, if you bill a ride to one, can see that
+  ride. See [Business accounts](#business-accounts).
 - **The taxi company's dispatch staff** can see your rides with that company,
   including addresses, fare, your name and your contact number — the same
   information a dispatcher would have written in a logbook.
@@ -138,8 +146,8 @@ record, enrolment status, or grades.
   separated at the database level. Each company sees only the rides you take with
   it, never the rides you take with another company, nor which other companies
   you use.
-- **Vellon** can see ride and fare records, because our fee is a percentage of
-  fares and because we operate and support the system.
+- **Vellon** can see ride and fare records, because our fees are worked out from
+  them and because we operate and support the system.
 
 ---
 
@@ -179,6 +187,14 @@ Specifically:
   covers your whole shift, not only the minutes you were carrying a passenger.
   See [Retention](#how-long-we-keep-things).
 
+**Map data on your route.** During a ride, the app looks up stop signs, traffic
+lights and speed limits along your route. To do that, your phone sends points along
+the route to public OpenStreetMap map servers. We do not send them your name or
+account, but, like any website, they can see your phone's internet address.
+
+**Busy areas.** The app may show drivers where rides are usually requested. It uses
+totals from past rides, never one passenger's trips.
+
 If you withdraw the location permission the app cannot dispatch to you, because
 assignment is based on who is nearest. Going offline is the way to stop being
 tracked.
@@ -192,6 +208,7 @@ tracked.
 | Car number and driver number | Your company's own identifiers for you and the vehicle |
 | Invite code used to register | Only a driver invited by the company can create a driver account |
 | Shift start and end, and idle time | Your company's operational reporting |
+| Ride offers you accept, decline or miss | Offering rides fairly, and your company's records |
 | A device identifier | Your account works on one device at a time, to stop shared logins |
 | Push notification token | Ride offers are pushed to your device |
 | Star ratings and passenger reviews about you | You see your average score. Written comments go to the taxi company, not to you |
@@ -206,6 +223,8 @@ driver account we therefore **anonymise** it: your name, contact details, photo,
 vehicle details and device are removed, your login is closed, and your phone
 number is released so you can register again later — for example with a different
 taxi company. The trips themselves remain in your former company's records.
+If the company removes you instead, your name stays on the rides you drove for it,
+as part of its records.
 See [Closing your account](#closing-your-account).
 
 ---
@@ -258,8 +277,49 @@ app or saw this policy at the time — which is exactly why this section exists.
 That record holds your name, your number, and the trip. It holds no account, no
 password, no card, and no location beyond the addresses of the trip itself.
 
+- **Texts.** If you book a ride for later, you may get a text reminding you of it.
+  Reply STOP to stop texts. We do not send marketing.
+- **Calls.** Your driver can call you through a temporary masked number, so they do
+  not see yours. Calls are **not recorded**.
+
 To see it, correct it, or have it removed, contact the taxi company you called,
 or write to us at **support@vellon.ca** and we will pass it on.
+
+---
+
+## Packages
+
+**If you send a package**, we keep what you enter: the addresses, what the package
+is, who hands it over, and the recipient's name and phone number. We also keep how
+it was delivered: the times, the name of the person who took it, and whether the PIN
+was used. The taxi company and the driver see what they need to deliver it.
+
+**If someone sends you a package**, the sender gives us your name, your phone number
+and your address, even if you have never used the app. We use them only to deliver
+it:
+
+- We text you when it is picked up, with a PIN for the driver, and again if it is
+  cancelled. Reply STOP to stop texts; the sender can then give you the PIN.
+- The driver can call you through a masked number.
+- If you have a Vellon account with the same verified phone number, you can follow
+  the delivery in the app.
+- The sender sees whether it was delivered and the name of whoever took it.
+
+Delivery details are kept with the trip record, for the same time. See
+[How long we keep things](#how-long-we-keep-things).
+
+---
+
+## Business accounts
+
+**If you manage a business account**, we hold your name, your work email address,
+the business you manage, its billing details, and what you change on the account. If
+the business pays by card, Stripe holds the card, not us.
+
+**If you ride on a business account**, its managers can see your name, contact
+details, and the rides and deliveries billed to it, including addresses, times and
+price. These also appear on the statements the business gets. **They never see your
+personal rides.**
 
 ---
 
@@ -270,20 +330,32 @@ to do its job.
 
 | Provider | What it handles | Where |
 |---|---|---|
-| **Supabase** (database, accounts, file storage) | Everything described above | **United States** (`us-east-1`) |
+| **Supabase** (database, accounts, file storage) | Everything described above, except what is noted below | **United States** (`us-east-1`) |
 | **Stripe** | Saved cards, on Vellon's Stripe account; card payments, on the taxi company's own Stripe account | United States, with global processing |
-| **Twilio** | SMS codes and ride reminders; masked passenger–driver calls and texts | United States |
+| **Twilio** | SMS codes, ride reminders and delivery texts; masked calls and texts | United States |
 | **Resend** | Emailed receipts, sign-in codes, and messages sent through our website forms | United States |
 | **Google Maps Platform** | Address search, distance and route calculation | Global |
+| **OpenStreetMap** (public map servers) | Stop signs, traffic lights and speed limits on a driver's route | Global |
 | **Expo / Apple / Google** | Delivery of push notifications to your device | Global |
-| **Vercel** | Hosting for the dispatch dashboard and the Vellon websites | Global |
+| **Vercel** | Hosting for the dispatch dashboard, the business account website and the Vellon websites | Global |
 
 **Your information is stored in the United States.** Our databases run in a US
-region. This is permitted under Canadian privacy law, and we note it plainly
-because it has a real consequence: while it is held there, US authorities may be
-able to compel access to it under US law, through legal processes that differ
-from Canada's. Our providers are bound by contract to process it only on our
-instructions and to protect it.
+region. If you are in Canada, this is permitted under Canadian privacy law, and we
+note it plainly because it has a real consequence: while it is held there, US
+authorities may be able to compel access to it under US law, through legal processes
+that differ from Canada's. The providers that store your account information are
+bound by contract to process it only on our instructions and to protect it.
+
+**Phone numbers and texts.** Mobile numbers, and your agreement to get texts, are
+**never sold, and never shared with third parties or affiliates for their own
+marketing**. They go only to the providers that deliver the texts for us, the taxi
+company, and the people described in this policy.
+
+**When else we may share information.** We may share it when the law requires it,
+such as a valid court order; when it is needed to protect someone's safety or to
+defend a legal claim; with the taxi company's insurer, through the company, after an
+accident or complaint; and with a company that takes over Vellon Dispatch, which
+must keep to this policy.
 
 When you type an address, that text is sent to Google to return suggestions.
 When we calculate a fare or a route, pickup and drop-off coordinates are sent to
@@ -307,12 +379,13 @@ of our last contact, or sooner if you ask.
 
 | What | How long |
 |---|---|
-| Trip records, receipts and fares | **At least 6 years.** These are the taxi company's financial records, and Canadian tax law requires a business to keep its books and records for that long. We hold them on the company's behalf |
+| Trip and delivery records, receipts and fares, including a recipient's name and phone number | **At least 6 years.** These are the taxi company's financial records, and tax law requires a business to keep its books for years (6 in Canada). They also settle disputes and claims. We hold them on the company's behalf |
 | Driver location history — the trail of where a vehicle went while on shift | **12 months.** This is the taxi company's fleet record. A fare dispute, a passenger complaint, a card chargeback, or an insurance or legal claim about a specific trip can arrive months after it happened, and this is the only record of where the vehicle actually was. It is kept whether or not the vehicle was carrying a passenger at the time, because a question about a driver's whereabouts is not limited to the minutes they were on a fare |
 | Your current location | Overwritten continuously; only the latest position is kept as "where you are now" |
 | In-ride chat messages | Kept with the trip record. Messages copied into a report are kept with the report |
 | Masked call and text records — that a call or text happened, and how long the line was open | Kept with the trip record. **The two real phone numbers are discarded as soon as the masked line closes**, so what remains does not say who the parties were reachable at |
 | Registrations started and never completed | Deleted automatically after 7 days |
+| Business accounts and statements | Kept with the trip records they cover |
 | Passenger account and profile | Until you delete it |
 | Driver account and profile | Until you delete it, then anonymised as described above |
 | Safety reports, including reports and blocks from the ride chat | Kept even if the person who filed them deletes their account, with the names recorded as they were when filed. A report of unsafe conduct must not disappear because someone closed an app |
@@ -334,8 +407,8 @@ app. A trip record is a record of what happened and is corrected by the taxi
 company, not overwritten by us.
 
 **Withdrawing consent.** You can turn off location permission, turn off
-notifications, delete saved cards and saved places, and stop using the service at
-any time. Some withdrawals end the service rather than narrow it: without location
+notifications, stop texts by replying STOP, delete saved cards and saved places, and
+stop using the service at any time. Some withdrawals end the service rather than narrow it: without location
 we cannot dispatch to a driver, and without a phone number or email we cannot
 authenticate an account.
 
@@ -356,14 +429,13 @@ You can delete your account yourself, in the app.
   profile, saved cards and saved places. The customer records Stripe holds for
   you, on Vellon's account and on each company's account, are deleted. Your rides
   and reviews are detached from you, so each taxi company's financial records stay
-  complete without naming you. You cannot delete during a ride or while you have
-  rides booked: finish or cancel them first, because a live card hold must not be
-  left attached to nobody. If you also drive for a company, delete that account
-  from the driver app first.
+  complete without naming you. You cannot delete during a ride or delivery. If you
+  have something booked for later, the app tells you, and cancels it if you go ahead.
+  If you also drive for a company, the app asks whether to delete that account too.
 - **Drivers:** Profile → Delete account. Your account is anonymised and closed as
   described in the [Drivers](#drivers) section, and your phone number is released
-  so you can sign up again later. If you are carrying a passenger, the request is
-  honoured as soon as that trip ends.
+  so you can sign up again later. If you have a ride under way, finish it first; in
+  some versions of the app, the request is carried out as soon as that trip ends.
 - **Dispatch staff:** your employer controls your access. Ask your administrator.
 
 Anonymisation is not reversible, and a deleted account cannot be restored.
@@ -386,8 +458,50 @@ Anonymisation is not reversible, and a deleted account cannot be restored.
 - Payment card numbers are never in our systems to be lost.
 
 No system is perfectly secure. If a breach occurs that creates a real risk of
-significant harm to you, we will notify you and the Office of the Privacy
-Commissioner of Canada as the law requires.
+significant harm to you, we will notify you, and the Office of the Privacy
+Commissioner of Canada or the authority where you live, as the law requires.
+
+---
+
+## If you live in the United States
+
+This section adds to the rest of this policy. We offer these choices to everyone in
+the United States, whichever state you live in, even where the law does not require
+it of a company our size.
+
+**What we collect.** In the terms some state laws use: identifiers (name, phone
+number, email, internet address, device identifier); customer records and
+transactions (rides, deliveries, fares, the last four digits of a card); location
+(pickup and drop-off addresses, and drivers' precise location while on shift);
+messages, reviews and photos you provide; and work information about drivers and
+staff. It comes from you, from your device, from the taxi company, or from someone
+who books for you or sends you a package. Why we have it, and who gets it, is set out
+in the sections above.
+
+**We do not sell your personal information, and we do not share it for advertising
+that follows you across other apps and websites.** We have not done either.
+
+**Sensitive information.** Some states treat precise location, account sign-in
+details and message contents as sensitive. We use them only to run the service,
+keep it safe and meet the law. We do not use where you travel to work out your
+health, religion or anything else about you.
+
+**Your choices.** You can ask us to:
+
+- tell you what we hold about you, and give you a copy;
+- correct it; or
+- delete it, apart from what we or the taxi company must keep, such as trip records.
+
+Write to **support@vellon.ca**, or use the app. We will confirm it is you by sending
+a code to your phone number or email. Someone else can ask for you if you confirm
+they may. We will answer within **45 days**, and will not treat you differently for
+asking. If we say no, you can reply and ask us to look again, and you can complain to
+your state's attorney general.
+
+**"Do Not Track" signals.** We do not track you across other apps or websites, so the
+apps and websites work the same whether or not your browser sends a "Do Not Track" or
+Global Privacy Control signal. We do not let advertisers or data brokers collect
+information about your activity in them.
 
 ---
 
@@ -395,7 +509,7 @@ Commissioner of Canada as the law requires.
 
 Vellon Dispatch is intended for adults. We do not collect date of birth and so we
 cannot verify anyone's age. We do not knowingly collect information from children,
-and we do not direct the service to them. If you believe a child has created an
+including anyone under 13, and we do not direct the service to them. If you believe a child has created an
 account, write to **support@vellon.ca** and we will remove it.
 
 ---
@@ -404,14 +518,14 @@ account, write to **support@vellon.ca** and we will remove it.
 
 When this policy changes we post the new version at this address and update the
 date at the top. If a change materially affects how we use your information, we
-will also show a notice in the app. Continuing to use the service after a change
-means you accept the updated policy.
+will also tell you by email or in the app before it applies, and ask for your
+agreement where the law requires it.
 
 ---
 
 ## Contact us, and how to complain
 
-**Vellon** — **support@vellon.ca**
+**Vellon Inc.** — **support@vellon.ca**
 
 Email reaches us fastest and is the best way to make a privacy request. If you
 would rather correspond on paper, ask by email and we will give you a postal
@@ -420,9 +534,10 @@ address.
 Write to us first — most requests are resolved quickly, and we will respond within
 30 days.
 
-If you are unsatisfied with our answer, you can complain to the **Office of the
-Privacy Commissioner of Canada**: 30 Victoria Street, Gatineau, Quebec K1A 1H3 —
+If you are unsatisfied with our answer and you live in Canada, you can complain to
+the **Office of the Privacy Commissioner of Canada**: 30 Victoria Street, Gatineau, Quebec K1A 1H3 —
 1-800-282-1376 — [priv.gc.ca](https://www.priv.gc.ca).
+In the United States, contact your state's attorney general.
 
 If your complaint is about a driver, a fare, or a dispatch decision, the taxi
 company is the right first contact; their number is in the app under Help &
